@@ -5,6 +5,35 @@
   --muted: #bebcbc;
   --line: rgba(255, 255, 255, 0.08);
   --textInput: #d2d6d6;
+  --on-accent: #0b0d0f;
+  --field-bg: rgba(255, 255, 255, 0.03);
+}
+
+/* الوضع الفاتح */
+html[data-mode="light"] {
+  --color60: #f5f7fa;
+  --color30: #0b0d0f;
+  --muted: #4b5563;
+  --line: rgba(0, 0, 0, 0.12);
+  --textInput: #1f2937;
+  --field-bg: rgba(0, 0, 0, 0.04);
+  color-scheme: light;
+}
+
+html[data-mode="light"] .m-hero__img {
+  mix-blend-mode: normal;
+}
+
+.m-hero__img--light {
+  display: none;
+}
+
+html[data-mode="light"] .m-hero__img--dark {
+  display: none;
+}
+
+html[data-mode="light"] .m-hero__img--light {
+  display: block;
 }
 
 * {
@@ -14,25 +43,24 @@
 html {
   scroll-behavior: smooth;
   scrollbar-width: thin;
-  scrollbar-color: #38bdf8 #0b0d0f; /* لون الشريط | لون الخلفية */
+  scrollbar-color: var(--color10) var(--color60);
 }
 
-/* Chrome / Edge / Safari */ 
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0b0d0f;
+  background: var(--color60);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #38bdf8;
+  background: var(--color10);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7dd3fc;
+  filter: brightness(1.2);
 }
 
 body {
@@ -40,8 +68,12 @@ body {
   padding: 0;
   background-color: var(--color60);
   color: var(--color30);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
+}
+
+html[dir="rtl"] body {
+  font-family: "Cairo", system-ui, -apple-system, sans-serif;
 }
 
 /* Header */
@@ -57,7 +89,7 @@ body {
   align-items: center;
   gap: 20px;
   padding: 12px 36px;
-  background-color: rgba(11, 13, 15, 0.85);
+  background-color: color-mix(in srgb, var(--color60) 85%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -112,7 +144,7 @@ body {
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
-  color: var(--color60);
+  color: var(--on-accent);
   background-color: var(--color10);
   border-radius: 999px;
   cursor: pointer;
@@ -124,12 +156,143 @@ body {
   transform: translateY(-1px);
 }
 
-/* ================= Hero Section (full screen image) ================= */
+/* ================= Theme Picker ================= */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.theme-picker {
+  position: relative;
+}
+
+.theme-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.theme-btn:hover {
+  border-color: var(--color10);
+  transform: translateY(-1px);
+}
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  min-width: 230px;
+  padding: 14px 16px 16px;
+  background: var(--color60);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+html[dir="rtl"] .theme-menu {
+  right: auto;
+  left: 0;
+}
+
+.theme-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.theme-menu__section + .theme-menu__section {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.theme-menu__title {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.theme-menu__list {
+  display: flex;
+  gap: 12px;
+}
+
+.swatch {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: var(--c);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+}
+
+.swatch.is-active {
+  border-color: var(--color30);
+  box-shadow: inset 0 0 0 3px var(--color60);
+}
+
+.mode-switch {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--field-bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.mode-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mode-btn i {
+  color: inherit;
+}
+
+.mode-btn.is-active {
+  color: var(--on-accent);
+  background: var(--color10);
+}
+
+/* ================= Hero Section ================= */
 .m-hero {
   position: relative;
   width: 100%;
   height: calc(100svh - 56px);
-  /* 56px = ارتفاع الهيدر */
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -144,20 +307,17 @@ body {
   max-width: none;
   object-fit: cover;
   object-position: 50% 22%;
-  /* عدّل الرقم التاني لو وشك مش في النص */
   mix-blend-mode: lighten;
 }
 
-/* تدرج يغمّق تحت عشان الكلام يبان */
 .m-hero__shadow {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(11, 13, 15, 0.85) 100%),
-    linear-gradient(to top, var(--color60) 4%, rgba(11, 13, 15, 0.6) 22%, transparent 46%);
+    radial-gradient(ellipse at 50% 40%, transparent 35%, color-mix(in srgb, var(--color60) 85%, transparent) 100%),
+    linear-gradient(to top, var(--color60) 4%, color-mix(in srgb, var(--color60) 60%, transparent) 22%, transparent 46%);
 }
 
-/* الكلام فوق الصورة، لازق من تحت */
 .m-hero__content {
   position: absolute;
   left: 0;
@@ -171,31 +331,37 @@ body {
   margin: 0 0 10px;
   font-size: clamp(2.2rem, 7.2vw, 6.5rem);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 1.05;
   letter-spacing: -0.03em;
-  color: var(--color30);
+  color: var(--color10);
   text-align: center;
   animation: fadeUP 1s ease 0.6s forwards, pulseGlow 3s infinite 1.6s;
 }
 
-.m-hero__title .outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--color10);
+html[dir="rtl"] .m-hero__title {
+  letter-spacing: 0;
+  line-height: 1.2;
 }
 
 .m-hero__subtitle {
   margin: 0 0 22px;
-  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  font-size: clamp(0.85rem, 1.5vw, 1.05rem);
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: var(--muted);
 }
+
+html[dir="rtl"] .m-hero__subtitle {
+  letter-spacing: 0;
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+}
+
 .rotator {
   display: block;
   position: relative;
-  height: 1.8em;          /* ارتفاع سطر واحد */
-  overflow: hidden;       /* يخفي الجملة وهي خارجة أو لسه جاية */
+  height: 1.8em;
+  overflow: hidden;
 }
 
 .rotator__item {
@@ -205,19 +371,20 @@ body {
   top: 0;
   line-height: 1.8em;
   opacity: 0;
-  transform: translateY(100%);   /* مستنية تحت */
+  transform: translateY(100%);
   transition: transform 0.6s ease, opacity 0.6s ease;
 }
 
 .rotator__item.is-active {
   opacity: 1;
-  transform: translateY(0);      /* ظاهرة */
+  transform: translateY(0);
 }
 
 .rotator__item.is-leaving {
   opacity: 0;
-  transform: translateY(-100%);  /* طالعة لفوق */
+  transform: translateY(-100%);
 }
+
 .m-hero__actions,
 .main-btns {
   display: flex;
@@ -236,7 +403,7 @@ body {
   padding: 12px 24px;
   border-radius: 999px;
   background-color: var(--color10);
-  color: var(--color60);
+  color: var(--on-accent);
   text-decoration: none;
   font-size: 15px;
   font-weight: 600;
@@ -259,13 +426,12 @@ body {
   border-radius: 999px;
   background-color: transparent;
   color: var(--color30);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid color-mix(in srgb, var(--color30) 22%, transparent);
   text-decoration: none;
   font-size: 15px;
   font-weight: 500;
   transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
   animation: fadeRight 1s ease 0.6s forwards, pulseGlow 3s infinite 1.6s;
-
 }
 
 .btn-secondary:hover,
@@ -312,7 +478,7 @@ body {
   font-size: clamp(3.5rem, 14vw, 11rem);
   font-weight: 800;
   letter-spacing: 0.04em;
-  line-height: 1;
+  line-height: 1.1;
   text-transform: uppercase;
   text-align: center;
   color: var(--color10);
@@ -320,6 +486,13 @@ body {
   animation: aboutWordFadeOut linear both;
   animation-timeline: --aboutScroll;
   animation-range: contain 0% contain 12%;
+}
+
+html[dir="rtl"] .about-giant-title,
+html[dir="rtl"] .do-giant-title,
+html[dir="rtl"] .teach-giant-title,
+html[dir="rtl"] .work-giant-title {
+  letter-spacing: 0;
 }
 
 .about-reveal-content {
@@ -336,9 +509,8 @@ body {
   animation-range: contain 10% contain 20%;
 }
 
-/* العمود الشمال: About Me ثابت + subs تتغير */
 .side {
-  text-align: left;
+  text-align: start;
 }
 
 .floatLeft-title {
@@ -386,11 +558,10 @@ body {
   animation-range: contain 77% contain 96%;
 }
 
-/* العمود اليمين: نصوص مفتوحة بدون كارت */
 .story-window {
   height: 64vh;
   overflow: hidden;
-  text-align: left;
+  text-align: start;
 }
 
 .story-track {
@@ -407,191 +578,82 @@ body {
   padding: 12px 0;
 }
 
-.story-part h3 {
-  margin: 0 0 14px;
-  font-size: 30px;
+.story-part h3,
+.story-part h4 {
+  margin: 0 0 8px;
+  font-size: 22px;
   font-weight: 700;
   color: var(--color30);
 }
 
 .story-part p {
-  margin: 0 0 18px;
-  font-size: 18.5px;
+  margin: 0 0 16px;
+  font-size: 18px;
   line-height: 1.85;
   color: var(--muted);
 }
 
 @keyframes fadeUP {
-  0% {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
-/* يجي من الشمال */
 @keyframes fadeLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  0% { opacity: 0; transform: translateX(-50px); }
+  100% { opacity: 1; transform: translateX(0); }
 }
 
-/* يجي من اليمين */
 @keyframes fadeRight {
-  0% {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  0% { opacity: 0; transform: translateX(50px); }
+  100% { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes aboutWordFadeOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.3);
-  }
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.3); }
 }
 
 @keyframes aboutContentFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(36px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes subFirst {
-
-  0%,
-  75% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
+  0%, 75% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
 }
 
 @keyframes subMiddle {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  20%,
-  75% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateY(-12px);
-  }
+  0% { opacity: 0; transform: translateY(12px); }
+  20%, 75% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-12px); }
 }
 
 @keyframes subLast {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  20%,
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  0% { opacity: 0; transform: translateY(12px); }
+  20%, 100% { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes trackMove {
-  from {
-    transform: translateY(0);
-  }
-
-  to {
-    transform: translateY(-75%);
-  }
+  from { transform: translateY(0); }
+  to { transform: translateY(-75%); }
 }
 
-/* Responsive */
 @media (max-width: 768px) {
-  .m-header {
-    padding: 12px 16px;
-  }
-
-  .navigation {
-    gap: 14px;
-  }
-
-  .navi {
-    font-size: 13px;
-  }
-
-  .main-btn {
-    padding: 8px 14px;
-    font-size: 13px;
-  }
-
-  .about-intro {
-    height: 500vh;
-  }
-
-  .about-reveal-content {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .floatLeft-title {
-    font-size: 32px;
-  }
-
-  .floatLeft-subtitle {
-    font-size: 19px;
-  }
-
-  .story-window {
-    height: 54vh;
-  }
-
-  .story-part {
-    min-height: 54vh;
-  }
-
-  .story-part h3 {
-    font-size: 24px;
-  }
-
-  .story-part p {
-    font-size: 17px;
-  }
+  .m-header { padding: 12px 16px; }
+  .navigation { gap: 14px; }
+  .navi { font-size: 13px; }
+  .main-btn { padding: 8px 14px; font-size: 13px; }
+  .about-intro { height: 500vh; }
+  .about-reveal-content { grid-template-columns: 1fr; gap: 20px; }
+  .floatLeft-title { font-size: 32px; }
+  .floatLeft-subtitle { font-size: 19px; }
+  .story-window { height: 54vh; }
+  .story-part { min-height: 54vh; }
+  .story-part p { font-size: 17px; }
 }
 
+/* What I Do */
 .do-intro {
   position: relative;
   height: 600svh;
@@ -640,9 +702,8 @@ body {
   animation-range: contain 10% contain 20%;
 }
 
-/* العنوان الجانبي (يمين) */
 .do-side {
-  text-align: right;
+  text-align: end;
 }
 
 .do-side-title {
@@ -670,31 +731,15 @@ body {
   animation-duration: 1ms;
 }
 
-.dsub1 {
-  animation-name: subFirst;
-  animation-range: contain 20% contain 39%;
-}
+.dsub1 { animation-name: subFirst; animation-range: contain 20% contain 39%; }
+.dsub2 { animation-name: subMiddle; animation-range: contain 39% contain 58%; }
+.dsub3 { animation-name: subMiddle; animation-range: contain 58% contain 77%; }
+.dsub4 { animation-name: subLast; animation-range: contain 77% contain 96%; }
 
-.dsub2 {
-  animation-name: subMiddle;
-  animation-range: contain 39% contain 58%;
-}
-
-.dsub3 {
-  animation-name: subMiddle;
-  animation-range: contain 58% contain 77%;
-}
-
-.dsub4 {
-  animation-name: subLast;
-  animation-range: contain 77% contain 96%;
-}
-
-/* الكلام الطويل (شمال) */
 .do-window {
   height: 60svh;
   overflow: hidden;
-  text-align: left;
+  text-align: start;
 }
 
 .do-track {
@@ -714,59 +759,17 @@ body {
   color: var(--muted);
 }
 
-/* الشاشات الكبيرة: الكلام شمال، العنوان يمين */
 @media (min-width: 768px) {
   .do-reveal-content {
     grid-template-columns: 1.5fr 1fr;
     gap: 48px;
   }
-
-  .do-side {
-    order: 2;
-  }
-
-  .do-window {
-    order: 1;
-  }
-
-  .do-intro {
-    height: 500svh;
-  }
-
-  .do-side-title {
-    font-size: 28px;
-  }
-
-  .do-window {
-    height: 50svh;
-  }
-
-  .do-part {
-    min-height: 50svh;
-  }
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.stats strong {
-  display: block;
-  font-size: clamp(1.5rem, 7vw, 2.6rem);
-  color: var(--color10);
-}
-
-.stats span {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.teach-comments {
-  display: grid;
-  gap: 20px;
+  .do-side { order: 2; }
+  .do-window { order: 1; }
+  .do-intro { height: 500svh; }
+  .do-side-title { font-size: 28px; }
+  .do-window { height: 50svh; }
+  .do-part { min-height: 50svh; }
 }
 
 /* ================= Teaching ================= */
@@ -790,7 +793,6 @@ body {
   grid-area: 1 / 1;
 }
 
-/* الكلمة الكبيرة */
 .teach-giant-title {
   margin: 0;
   font-size: clamp(3.5rem, 14vw, 11rem);
@@ -804,7 +806,6 @@ body {
   animation-range: contain 0% contain 12%;
 }
 
-/* المحتوى */
 .teach-reveal {
   width: 100%;
   max-width: 1000px;
@@ -820,9 +821,8 @@ body {
   animation-range: contain 10% contain 18%;
 }
 
-/* اليمين: العنوان الجانبي */
 .teach-side {
-  text-align: right;
+  text-align: end;
 }
 
 .teach-side-title {
@@ -851,28 +851,16 @@ body {
   animation-range: contain 18% contain 96%;
 }
 
-.tsub1 {
-  animation-name: teachL1;
-}
+.tsub1 { animation-name: teachL1; }
+.tsub2 { animation-name: teachL2; }
+.tsub3 { animation-name: teachL3; }
+.tsub4 { animation-name: teachL4; }
 
-.tsub2 {
-  animation-name: teachL2;
-}
-
-.tsub3 {
-  animation-name: teachL3;
-}
-
-.tsub4 {
-  animation-name: teachL4;
-}
-
-/* الشمال: الكلام */
 .teach-window {
   position: relative;
   height: 60svh;
   overflow: hidden;
-  text-align: left;
+  text-align: start;
 }
 
 .teach-track {
@@ -900,7 +888,6 @@ body {
   color: var(--muted);
 }
 
-/* الأرقام */
 .teach-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -919,7 +906,6 @@ body {
   color: var(--muted);
 }
 
-/* التعليقات: فوق بعض في نفس المكان */
 .teach-comments {
   display: grid;
 }
@@ -927,8 +913,8 @@ body {
 .teach-comment {
   grid-area: 1 / 1;
   margin: 0;
-  padding-left: 16px;
-  border-left: 2px solid var(--color10);
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--color10);
   opacity: 0;
 
   animation-duration: 1ms;
@@ -952,193 +938,64 @@ body {
   color: var(--muted);
 }
 
-.tc1 {
-  animation-name: teachC1;
-}
+.tc1 { animation-name: teachC1; }
+.tc2 { animation-name: teachC2; }
+.tc3 { animation-name: teachC3; }
 
-.tc2 {
-  animation-name: teachC2;
-}
-
-.tc3 {
-  animation-name: teachC3;
-}
-
-/* ====== الحركات ====== */
 @keyframes teachWordOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(1.3);
-  }
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(1.3); }
 }
 
 @keyframes teachContentIn {
-  from {
-    opacity: 0;
-    transform: translateY(36px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  from { opacity: 0; transform: translateY(36px); }
+  to { opacity: 1; transform: none; }
 }
 
 @keyframes teachTrack {
-
-  0%,
-  14% {
-    transform: translateY(0);
-  }
-
-  20%,
-  62% {
-    transform: translateY(-25%);
-  }
-
-  68%,
-  80% {
-    transform: translateY(-50%);
-  }
-
-  86%,
-  100% {
-    transform: translateY(-75%);
-  }
+  0%, 14% { transform: translateY(0); }
+  20%, 62% { transform: translateY(-25%); }
+  68%, 80% { transform: translateY(-50%); }
+  86%, 100% { transform: translateY(-75%); }
 }
 
 @keyframes teachL1 {
-
-  0%,
-  10% {
-    opacity: 1;
-    transform: none;
-  }
-
-  16%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
+  0%, 10% { opacity: 1; transform: none; }
+  16%, 100% { opacity: 0; transform: translateY(-14px); }
 }
 
 @keyframes teachL2 {
-
-  0%,
-  16% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  22%,
-  58% {
-    opacity: 1;
-    transform: none;
-  }
-
-  64%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
+  0%, 16% { opacity: 0; transform: translateY(14px); }
+  22%, 58% { opacity: 1; transform: none; }
+  64%, 100% { opacity: 0; transform: translateY(-14px); }
 }
 
 @keyframes teachL3 {
-
-  0%,
-  62% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  70%,
-  78% {
-    opacity: 1;
-    transform: none;
-  }
-
-  84%,
-  100% {
-    opacity: 0;
-    transform: translateY(-14px);
-  }
+  0%, 62% { opacity: 0; transform: translateY(14px); }
+  70%, 78% { opacity: 1; transform: none; }
+  84%, 100% { opacity: 0; transform: translateY(-14px); }
 }
 
 @keyframes teachL4 {
-
-  0%,
-  80% {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  88%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
+  0%, 80% { opacity: 0; transform: translateY(14px); }
+  88%, 100% { opacity: 1; transform: none; }
 }
 
 @keyframes teachC1 {
-
-  0%,
-  17% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  22%,
-  30% {
-    opacity: 1;
-    transform: none;
-  }
-
-  35%,
-  100% {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
+  0%, 17% { opacity: 0; transform: translateY(24px); }
+  22%, 30% { opacity: 1; transform: none; }
+  35%, 100% { opacity: 0; transform: translateY(-24px); }
 }
 
 @keyframes teachC2 {
-
-  0%,
-  31% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  36%,
-  44% {
-    opacity: 1;
-    transform: none;
-  }
-
-  49%,
-  100% {
-    opacity: 0;
-    transform: translateY(-24px);
-  }
+  0%, 31% { opacity: 0; transform: translateY(24px); }
+  36%, 44% { opacity: 1; transform: none; }
+  49%, 100% { opacity: 0; transform: translateY(-24px); }
 }
 
 @keyframes teachC3 {
-
-  0%,
-  45% {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-
-  50%,
-  100% {
-    opacity: 1;
-    transform: none;
-  }
+  0%, 45% { opacity: 0; transform: translateY(24px); }
+  50%, 100% { opacity: 1; transform: none; }
 }
 
 @media (min-width: 768px) {
@@ -1146,31 +1003,17 @@ body {
     grid-template-columns: 1.5fr 1fr;
     gap: 48px;
   }
-
-  .teach-side {
-    order: 2;
-  }
-
-  .teach-window {
-    order: 1;
-  }
+  .teach-side { order: 2; }
+  .teach-window { order: 1; }
 }
 
 @media (max-width: 768px) {
-  .teach-intro {
-    height: 600svh;
-  }
-
-  .teach-side-title {
-    font-size: 28px;
-  }
-
-  .teach-window {
-    height: 50svh;
-  }
+  .teach-intro { height: 600svh; }
+  .teach-side-title { font-size: 28px; }
+  .teach-window { height: 50svh; }
 }
 
-/* ================= Work With Me Form & Footer (Tablet & Desktop) ================= */
+/* ================= Work With Me Form & Footer ================= */
 .work-with-me-form {
   width: 100%;
   display: flex;
@@ -1215,7 +1058,7 @@ body {
   font-family: inherit;
   font-size: 14px;
   color: var(--textInput);
-  background-color: rgba(255, 255, 255, 0.03);
+  background-color: var(--field-bg);
   border: 2px solid var(--line);
   border-radius: 8px;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1223,7 +1066,7 @@ body {
 
 .work-with-me-form textarea {
   min-height: 170px;
-  width: 700px;
+  width: 100%;
   resize: vertical;
 }
 
@@ -1237,9 +1080,10 @@ body {
 #send-message-btn {
   align-self: flex-start;
   padding: 11px 24px;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 600;
-  color: var(--color60);
+  color: var(--on-accent);
   background-color: var(--color10);
   border: none;
   border-radius: 8px;
@@ -1307,7 +1151,6 @@ hr {
     grid-template-columns: 1fr;
     gap: 28px;
   }
-
   .form-message {
     gap: 14px;
   }
@@ -1340,7 +1183,7 @@ hr {
   font-size: clamp(3.5rem, 14vw, 11rem);
   font-weight: 800;
   letter-spacing: 0.04em;
-  line-height: 1;
+  line-height: 1.1;
   text-transform: uppercase;
   text-align: center;
   color: var(--color10);
@@ -1364,11 +1207,10 @@ hr {
   animation-range: contain 10% contain 20%;
 }
 
-/* العمود اليمين: نصوص مفتوحة بدون كارت */
 .work-window {
   height: 64vh;
   overflow: hidden;
-  text-align: left;
+  text-align: start;
 }
 
 .work-track {
@@ -1384,19 +1226,3 @@ hr {
   justify-content: center;
   padding: 12px 0;
 }
-
-.work-part h3 {
-  margin: 0 0 14px;
-  font-size: 30px;
-  font-weight: 700;
-  color: var(--color30);
-}
-
-.work-part p {
-  margin: 0 0 18px;
-  font-size: 18.5px;
-  line-height: 1.85;
-  color: var(--muted);
-}
-
-/** حبيب دين امي

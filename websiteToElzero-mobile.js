@@ -3,20 +3,29 @@
   const breakpoint = 768;
   const wrapperId = "mobileSite";
   const styleId = "mobileSiteStyle";
-  const imageSrc = "osama-elzero-portfolio-bg (1).webp";
+  const darkImageSrc = "osama-elzero-portfolio-bg (1).webp";
+  const lightImageSrc = "watermarked_img_13748006725721839874.jpg";
 
-  // ===== CSS الموبايل (مكتوب بـ CSS Nesting: كله جوه #mobileSite) =====
+  const tr = (key) => (window.t ? window.t(key) : key);
+  const getLang = () => (window.getSiteLang ? window.getSiteLang() : "en");
+
+  // ===== CSS الموبايل (متوافق مع الثيم + الوضع الفاتح/الداكن + RTL/LTR) =====
   const mobileStyle = `
     :root {
-      --mb-bg: #0b0d0f;
+      --mb-bg: var(--color60, #0b0d0f);
       --mb-panel: #12171c;
-      --mb-text: #ffffff;
-      --mb-muted: #bebcbc;
-      --mb-accent: #38bdf8;
-      --mb-line: rgba(255, 255, 255, 0.08);
+      --mb-text: var(--color30, #ffffff);
+      --mb-muted: var(--muted, #bebcbc);
+      --mb-accent: var(--color10, #38bdf8);
+      --mb-on-accent: var(--on-accent, #0b0d0f);
+      --mb-line: var(--line, rgba(255, 255, 255, 0.08));
       --mb-vh: 100vh;
       --mb-head: 58px;
       --mb-pad: 20px;
+    }
+
+    html[data-mode="light"] {
+      --mb-panel: #ffffff;
     }
 
     html[data-mobile="on"] body > *:not(#${wrapperId}):not(script) {
@@ -65,7 +74,7 @@
         align-items: center;
         justify-content: space-between;
         padding: 0 var(--mb-pad);
-        background: rgba(11, 13, 15, 0.35);
+        background: color-mix(in srgb, var(--mb-bg) 45%, transparent);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         border-bottom: 1px solid transparent;
@@ -74,7 +83,7 @@
 
       .mb-header.is-scrolled,
       .mb-header.is-open {
-        background: rgba(11, 13, 15, 0.94);
+        background: color-mix(in srgb, var(--mb-bg) 94%, transparent);
         border-bottom-color: var(--mb-line);
       }
 
@@ -93,10 +102,118 @@
         background: var(--mb-accent);
       }
 
+      .mb-head-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .mb-theme-btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        font-size: 17px;
+        color: var(--mb-accent);
+        background: transparent;
+        border: 1px solid var(--mb-line);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .mb-theme-panel {
+        position: absolute;
+        top: var(--mb-head);
+        right: var(--mb-pad);
+        left: auto;
+        width: calc(100% - (var(--mb-pad) * 2));
+        max-width: 280px;
+        padding: 16px;
+        background: var(--mb-bg);
+        border: 1px solid var(--mb-line);
+        border-radius: 16px;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-8px);
+        transition: opacity .25s, transform .25s, visibility .25s;
+        z-index: 110;
+      }
+
+      .mb-theme-panel.is-open {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+      }
+
+      .mb-theme-sec + .mb-theme-sec {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--mb-line);
+      }
+
+      .mb-theme-title {
+        margin: 0 0 10px;
+        font-size: 12.5px;
+        color: var(--mb-muted);
+      }
+
+      .mb-swatches {
+        display: flex;
+        gap: 10px;
+      }
+
+      .mb-swatch {
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        background: var(--c);
+        border: 2px solid transparent;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .mb-swatch.is-active {
+        border-color: var(--mb-text);
+        box-shadow: inset 0 0 0 3px var(--mb-bg);
+      }
+
+      .mb-seg {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        background: var(--field-bg, rgba(255, 255, 255, 0.04));
+        border: 1px solid var(--mb-line);
+        border-radius: 999px;
+      }
+
+      .mb-seg-btn {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 7px 10px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--mb-muted);
+        background: transparent;
+        border: 0;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .mb-seg-btn.is-active {
+        color: var(--mb-on-accent);
+        background: var(--mb-accent);
+      }
+
       .mb-burger {
         width: 44px;
         height: 44px;
-        margin: 0 -10px 0 0;
+        margin-inline-end: -10px;
         padding: 0;
         border: 0;
         background: none;
@@ -129,7 +246,7 @@
         left: 0;
         width: 100%;
         padding: 8px var(--mb-pad) 24px;
-        background: rgba(11, 13, 15, 0.97);
+        background: color-mix(in srgb, var(--mb-bg) 97%, transparent);
         border-bottom: 1px solid var(--mb-line);
         display: grid;
         opacity: 0;
@@ -162,7 +279,7 @@
         padding: 14px;
         text-align: center;
         font-weight: 700;
-        color: var(--mb-bg);
+        color: var(--mb-on-accent);
         background: var(--mb-accent);
         border: 0;
         border-radius: 999px;
@@ -192,7 +309,13 @@
         content: "";
         position: absolute;
         inset: 0;
-        background: linear-gradient(to bottom, rgba(11,13,15,.45) 0%, rgba(11,13,15,0) 32%, rgba(11,13,15,.82) 72%, #0b0d0f 98%);
+        background: linear-gradient(
+          to bottom,
+          color-mix(in srgb, var(--mb-bg) 45%, transparent) 0%,
+          transparent 32%,
+          color-mix(in srgb, var(--mb-bg) 82%, transparent) 72%,
+          var(--mb-bg) 98%
+        );
       }
 
       .mb-intro__body {
@@ -203,8 +326,8 @@
       }
 
       .mb-intro h1 {
-        font-size: clamp(2.5rem, 13vw, 3.6rem);
-        line-height: 1;
+        font-size: clamp(2.4rem, 12vw, 3.6rem);
+        line-height: 1.1;
         font-weight: 800;
         letter-spacing: -0.02em;
         color: var(--mb-accent);
@@ -239,7 +362,7 @@
         border-radius: 999px;
         font-size: .95rem;
         font-weight: 600;
-        color: var(--mb-bg);
+        color: var(--mb-on-accent);
         background: var(--mb-accent);
         transition: opacity 0.25s ease, transform 0.25s ease;
       }
@@ -251,8 +374,8 @@
 
       .mb-btn--ghost {
         color: var(--mb-text);
-        background: rgba(11,13,15,.6);
-        border: 1px solid rgba(255,255,255,.22);
+        background: color-mix(in srgb, var(--mb-bg) 60%, transparent);
+        border: 1px solid var(--mb-line);
         transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
       }
 
@@ -281,7 +404,6 @@
         pointer-events: none;
       }
 
-      /* الكلام: مخفي أول ما تدخل القسم، والجافا سكريبت هي اللي بتتحكم في الظهور وفي pointer-events */
       .mb-body {
         padding-top: calc(var(--mb-vh) * 0.6);
         opacity: 0;
@@ -293,7 +415,7 @@
         max-width: 100%;
         font-size: clamp(2.6rem, 14vw, 4.5rem);
         font-weight: 800;
-        line-height: 1.05;
+        line-height: 1.1;
         letter-spacing: 0.02em;
         text-align: center;
         text-transform: uppercase;
@@ -304,7 +426,7 @@
 
       .mb-title {
         font-size: 2.2rem;
-        line-height: 1.05;
+        line-height: 1.15;
         font-weight: 800;
         letter-spacing: -0.02em;
         color: var(--mb-accent);
@@ -334,30 +456,6 @@
         margin-top: 10px;
       }
 
-      .mb-timeline {
-        margin-top: 30px;
-        padding-left: 24px;
-        border-left: 2px solid rgba(56,189,248,.35);
-        display: grid;
-        gap: 38px;
-      }
-
-      .mb-step {
-        position: relative;
-      }
-
-      .mb-step::before {
-        content: "";
-        position: absolute;
-        left: -31px;
-        top: 6px;
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: var(--mb-accent);
-        box-shadow: 0 0 0 5px var(--mb-bg);
-      }
-
       .mb-rows {
         margin-top: 28px;
       }
@@ -376,7 +474,7 @@
       .mb-skill {
         margin-top: 28px;
         padding: 24px 22px;
-        background: #12171c50;
+        background: var(--mb-panel);
         border: 1px solid var(--mb-line);
         border-radius: 20px;
       }
@@ -388,37 +486,8 @@
         color: var(--mb-accent);
       }
 
-      .mb-skill .mb-lead {
-        margin: 0 0 10px;
-      }
-
       .mb-skill h3 {
         color: var(--mb-text);
-      }
-
-      .mb-soft {
-        margin-top: 46px;
-      }
-
-      .mb-soft h3 {
-        margin-bottom: 8px;
-      }
-
-      .mb-soft dl {
-        margin: 0;
-      }
-
-      .mb-soft dt {
-        margin-top: 20px;
-        padding-top: 20px;
-        border-top: 1px solid var(--mb-line);
-        font-weight: 700;
-        color: var(--mb-text);
-      }
-
-      .mb-soft dd {
-        margin: 4px 0 0;
-        color: var(--mb-muted);
       }
 
       .skill-out-the-fields {
@@ -462,10 +531,8 @@
       }
 
       .mb-quotes {
-
         margin: 0 calc(var(--mb-pad) * -1);
         padding: 0 var(--mb-pad) 6px;
-        scroll-padding-left: 50px;
         display: flex;
         gap: 14px;
         overflow-x: auto;
@@ -479,7 +546,7 @@
 
       .mb-quote {
         flex: 0 0 82%;
-        margin-left: 12px;
+        margin: 0;
         padding: 20px;
         scroll-snap-align: start;
         background: var(--mb-panel);
@@ -536,7 +603,7 @@
         padding: 14px 16px;
         font: inherit;
         font-size: 16px;
-        color: #d2d6d6;
+        color: var(--textInput, #d2d6d6);
         background: var(--mb-panel);
         border: 1.5px solid var(--mb-line);
         border-radius: 14px;
@@ -561,7 +628,7 @@
         padding: 0 20px;
         font: inherit;
         font-weight: 700;
-        color: var(--mb-bg);
+        color: var(--mb-on-accent);
         background: var(--mb-accent);
         border: 0;
         border-radius: 999px;
@@ -597,6 +664,7 @@
         justify-content: center;
         gap: 22px;
         font-size: 1.4rem;
+        color: var(--mb-accent);
       }
 
       /* ---- نافذة التواصل ---- */
@@ -611,7 +679,7 @@
         flex-direction: column;
         gap: 32px;
         padding: 0 var(--mb-pad) 32px;
-        background: rgba(11, 13, 15, 0.97);
+        background: color-mix(in srgb, var(--mb-bg) 97%, transparent);
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
         opacity: 0;
@@ -640,7 +708,7 @@
         font-size: 15px;
         font-weight: 500;
         color: var(--mb-muted);
-        background: rgba(11, 13, 15, 0.94);
+        background: color-mix(in srgb, var(--mb-bg) 94%, transparent);
         border: 0;
         border-radius: 0;
         cursor: pointer;
@@ -651,9 +719,9 @@
       }
 
       .mb-popup__title {
-        font-size: clamp(3rem, 16vw, 5.5rem);
+        font-size: clamp(2.6rem, 13vw, 4.5rem);
         font-weight: 800;
-        line-height: 0.95;
+        line-height: 1.05;
         letter-spacing: 0.03em;
         color: var(--mb-accent);
       }
@@ -696,173 +764,232 @@
         color: var(--mb-accent);
       }
     }
+
+    /* دعم RTL في الموبايل */
+    html[dir="rtl"] #${wrapperId} {
+      font-family: "Cairo", system-ui, sans-serif;
+
+      .mb-theme-panel {
+        right: auto;
+        left: var(--mb-pad);
+      }
+
+      .mb-intro h1,
+      .mb-word span,
+      .mb-title,
+      .mb-popup__title {
+        letter-spacing: 0;
+      }
+    }
   `;
 
-  // ===== الـ markup بتاع الموبايل =====
-  const mobileMarkup = `
+  // ===== الـ markup بتاع الموبايل (ديناميكي حسب اللغة والوضع) =====
+  function getMobileMarkup() {
+    const isLight = document.documentElement.dataset.mode === "light";
+    const currentHeroImg = isLight ? lightImageSrc : darkImageSrc;
+    const currentLang = getLang();
+    const colors = window.SITE_COLORS || ["#38bdf8", "#a78bfa", "#34d399", "#fb923c", "#f472b6"];
+    let savedColor = colors[0];
+    try { savedColor = localStorage.getItem("site-theme-color") || savedColor; } catch (e) {}
+
+    const swatchesHTML = colors
+      .map(
+        (c) =>
+          `<button type="button" class="mb-swatch ${c === savedColor ? "is-active" : ""}" data-color="${c}" style="--c:${c}" aria-label="Color ${c}"></button>`
+      )
+      .join("");
+
+    return `
     <header class="mb-header" id="mbHeader">
-      <a href="#mbTop" class="mb-logo"><i></i>Elzero</a>
-      <button class="mb-burger" id="mbBurger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      <a href="#mbTop" class="mb-logo"><i></i>${tr("brand")}</a>
+      <div class="mb-head-actions">
+        <button class="mb-theme-btn" id="mbThemeBtn" type="button" aria-label="Theme settings" aria-expanded="false">
+          <i class="bi bi-palette"></i>
+        </button>
+        <button class="mb-burger" id="mbBurger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+
+      <div class="mb-theme-panel" id="mbThemePanel">
+        <div class="mb-theme-sec">
+          <p class="mb-theme-title">${tr("themeTitle")}</p>
+          <div class="mb-swatches">${swatchesHTML}</div>
+        </div>
+        <div class="mb-theme-sec">
+          <p class="mb-theme-title">${tr("modeTitle")}</p>
+          <div class="mb-seg">
+            <button type="button" class="mb-seg-btn ${!isLight ? "is-active" : ""}" data-mode="dark"><i class="bi bi-moon-stars"></i>${tr("dark")}</button>
+            <button type="button" class="mb-seg-btn ${isLight ? "is-active" : ""}" data-mode="light"><i class="bi bi-sun"></i>${tr("light")}</button>
+          </div>
+        </div>
+        <div class="mb-theme-sec">
+          <p class="mb-theme-title">${tr("langTitle")}</p>
+          <div class="mb-seg">
+            <button type="button" class="mb-seg-btn ${currentLang === "en" ? "is-active" : ""}" data-lang="en">EN</button>
+            <button type="button" class="mb-seg-btn ${currentLang === "ar" ? "is-active" : ""}" data-lang="ar">عربي</button>
+          </div>
+        </div>
+      </div>
+
       <nav class="mb-menu" aria-label="Mobile navigation">
-        <a href="#mbAbout">About Me</a>
-        <a href="#mbDo">What I Do</a>
-        <a href="#mbSkills">My Skills</a>
-        <a href="#mbTeaching">Teaching</a>
-        <a href="#mbContact">Work With Me</a>
-        <a href="#" class="mb-menu__cta" id="mbContactBtn">Contact Me</a>
+        <a href="#mbAbout">${tr("navAbout")}</a>
+        <a href="#mbDo">${tr("navDo")}</a>
+        <a href="#mbSkills">${tr("navSkills")}</a>
+        <a href="#mbTeaching">${tr("navTeaching")}</a>
+        <a href="#mbContact">${tr("navWork")}</a>
+        <a href="#" class="mb-menu__cta" id="mbContactBtn">${tr("contactMe")}</a>
       </nav>
     </header>
 
     <section class="mb-intro" id="mbTop">
-      <img src="${imageSrc}" alt="Osama Mohamed Portfolio" />
+      <img src="${currentHeroImg}" id="mbHeroImg" alt="Osama Mohamed Portfolio" />
       <div class="mb-intro__body">
-        <h1><span class="outline">OSAMA MOHAMED</span></h1>
-        <h2>Web Developer &amp; Educational Content Creator</h2>
-        <p>Teaching programming in Arabic since 2014.</p>
+        <h1><span class="outline">${tr("heroName")}</span></h1>
+        <h2>${tr("rotator1")}</h2>
+        <p>${tr("heroSubMobile")}</p>
         <div class="mb-actions">
-          <a href="#mbDo" class="mb-btn">View My Work</a>
-          <a href="#" class="mb-btn mb-btn--ghost" id="mbCv">Download CV</a>
+          <a href="#mbDo" class="mb-btn" id="mbWorkBtn">${tr("viewWork")}</a>
+          <a href="#" class="mb-btn mb-btn--ghost" id="mbCv">${tr("downloadCV")}</a>
         </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbAbout">
-      <div class="mb-word"><span aria-hidden="true">ABOUT ME</span></div>
+      <div class="mb-word"><span aria-hidden="true">${tr("aboutGiant")}</span></div>
       <div class="mb-body">
-        <h2 class="mb-title">About Me</h2>
+        <h2 class="mb-title">${tr("aboutTitle")}</h2>
         <div class="mb-rows">
           <div class="mb-row">
-            <h3>My Story</h3>
-            <p>Osama Elzero is an Egyptian web developer and tech trainer, and one of the most prominent creators of programming educational content in the Arab world.</p>
-            <p>He started from zero and became a leading learning source for Arabic speakers without relying on an academic degree in programming.</p>
+            <h3>${tr("subStory")}</h3>
+            <p>${tr("storyP1")}</p>
+            <p>${tr("storyP2")}</p>
           </div>
           <div class="mb-row">
-            <h3>My Journey</h3>
-            <p>His early career was full of lessons, funny moments and difficult situations while moving between jobs, and each one taught him something real.</p>
-            <p>Along the way he discovered security gaps in systems and rediscovered his passion for programming and servers, relying on research and continuous self-learning.</p>
-            <p>In 2014 he started the Elzero Web School channel, which grew into a large library of free Arabic courses.</p>
+            <h3>${tr("subJourney")}</h3>
+            <p>${tr("journeyP1")}</p>
+            <p>${tr("journeyP2")}</p>
+            <p>${tr("journeyP3")}</p>
           </div>
           <div class="mb-row">
-            <h3>My Skills On Graphic Design</h3>
-            <p>My experience in graphic design: I started at a company, and I was afraid to say that I was a developer, because I saw the field as far too big for me. But that's a flaw in everyone: being afraid to say what they truly are.</p>
-            <p>There were two girls in the design department, the graphic design team. I was nervous because women tend to have the better taste for design, while men are the ones who go into development and programming. But once I got in, I realised they were actually doing very simple things, basics that any graphic designer, in fact anyone, would know.</p>
-            <p>Then I joined a company where, for a period, I worked as a graphic designer, until the two girls took their positions and I left. And ever since, I've been a developer.</p>
+            <h3>${tr("subDesign")}</h3>
+            <p>${tr("designP1")}</p>
+            <p>${tr("designP2")}</p>
+            <p>${tr("designP3")}</p>
           </div>
           <div class="mb-row">
-            <h3>My Goals</h3>
-            <p>He believes programmers should keep learning deeply, so they never become a shallow middleman that AI can easily replace. Also, one of my goals is for all my courses to reach the largest possible number of people, because I'm doing this purely for the sake of God. Wishing everyone success in their field.</p>
+            <h3>${tr("subGoals")}</h3>
+            <p>${tr("goalsP1")}</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbDo">
-      <div class="mb-word"><span aria-hidden="true">WHAT I DO</span></div>
+      <div class="mb-word"><span aria-hidden="true">${tr("doGiant")}</span></div>
       <div class="mb-body">
-        <h2 class="mb-title">What I Do</h2>
+        <h2 class="mb-title">${tr("doTitle")}</h2>
         <div class="mb-rows">
           <div class="mb-row">
-            <h3>The Role</h3>
-            <p>A web developer turns ideas and designs into real websites and web apps that work in any browser, from the first line of code to the final page.</p>
-            <p>It is a craft of building, testing and improving until everything feels fast and simple for the visitor.</p>
+            <h3>${tr("dsubRole")}</h3>
+            <p>${tr("roleP1")}</p>
+            <p>${tr("roleP2")}</p>
           </div>
           <div class="mb-row">
-            <h3>Front End</h3>
-            <p>The front-end is everything a visitor sees and touches: layout, colors, buttons, menus and motion.</p>
-            <p>It is built with HTML for structure, CSS for design and JavaScript for interaction, and it has to feel right on every screen size.</p>
+            <h3>${tr("dsubFront")}</h3>
+            <p>${tr("frontP1")}</p>
+            <p>${tr("frontP2")}</p>
           </div>
           <div class="mb-row">
-            <h3>Back End</h3>
-            <p>The back-end is the part behind the curtain. It runs on a server and handles data, logins, payments and messages.</p>
-            <p>Languages such as PHP, Python or Node.js work together with a database to keep everything running.</p>
+            <h3>${tr("dsubBack")}</h3>
+            <p>${tr("backP1")}</p>
+            <p>${tr("backP2")}</p>
           </div>
           <div class="mb-row">
-            <h3>How They Connect</h3>
-            <p>The front-end asks and the back-end answers. When a visitor sends a form, the page sends a request, the server processes it, and the result comes back as the page you see.</p>
-            <p>A developer who understands both builds sites that are fast, secure and easy to grow.</p>
+            <h3>${tr("dsubConnect")}</h3>
+            <p>${tr("connectP1")}</p>
+            <p>${tr("connectP2")}</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbSkills">
-      <div class="mb-word"><span aria-hidden="true">MY SKILLS</span></div>
+      <div class="mb-word"><span aria-hidden="true">${tr("skillsGiant")}</span></div>
       <div class="mb-body">
-        <h2 class="mb-title">My Skills</h2>
+        <h2 class="mb-title">${tr("skillsTitle")}</h2>
 
         <div class="mb-skill">
           <i class="bi bi-code-slash"></i>
-          <h3>Front End</h3>
-          <p>Front-end development is the part of a website that users see and interact with directly: the layout, buttons, colors, and animations. I turn designs into fast, clean interfaces that work smoothly on every screen, with a focus on user experience and usability, using HTML, CSS, and JavaScript.</p>
-          <p>My front-end work is built on attention to detail. I write clean, maintainable code and test every site across mobile, tablet, and desktop so the experience stays consistent. My goal is for every visitor to feel that the site is fast, clear, and comfortable from the very first second.</p>
+          <h3>${tr("dsubFront")}</h3>
+          <p>${tr("skFrontP1")}</p>
+          <p>${tr("skFrontP2")}</p>
         </div>
 
         <div class="mb-skill">
           <i class="bi bi-hdd-stack"></i>
-          <h3>Back End</h3>
-          <p>Back-end development is the hidden engine behind every website. It handles data processing and storage, and manages servers and databases. It connects the interface users see with real information, making sure every request is answered quickly and correctly.</p>
-          <p>In back-end work, I focus on writing clean, secure code, building clear and easy-to-use APIs, and protecting user data. My goal is for the system to be fast, stable, and easy to scale as the project grows.</p>
+          <h3>${tr("dsubBack")}</h3>
+          <p>${tr("skBackP1")}</p>
+          <p>${tr("skBackP2")}</p>
         </div>
 
         <div class="mb-skill">
           <i class="bi bi-lightbulb"></i>
-          <h3>Out Side The Fields</h3>
+          <h3>${tr("skOutTitle")}</h3>
           <div class="skill-out-the-fields">
-            <h4>Simplifying the Complex:</h4>
-            <p>I explain even the hardest concepts in a way anyone can follow.</p>
+            <h4>${tr("sk1T")}</h4>
+            <p>${tr("sk1D")}</p>
           </div>
           <div class="skill-out-the-fields">
-            <h4>Self-learning:</h4>
-            <p>I started from zero and built my skills on my own, without a university degree.</p>
+            <h4>${tr("sk2T")}</h4>
+            <p>${tr("sk2D")}</p>
           </div>
           <div class="skill-out-the-fields">
-            <h4>Communication:</h4>
-            <p>Years of teaching and content creation taught me to speak clearly and patiently.</p>
+            <h4>${tr("sk3T")}</h4>
+            <p>${tr("sk3D")}</p>
           </div>
           <div class="skill-out-the-fields">
-            <h4>Problem-solving:</h4>
-            <p>I enjoy challenges, logic, and brain games.</p>
+            <h4>${tr("sk4T")}</h4>
+            <p>${tr("sk4D")}</p>
           </div>
           <div class="skill-out-the-fields">
-            <h4>Adaptability:</h4>
-            <p>I worked in graphic design before development, and I adjust easily to any field.</p>
+            <h4>${tr("sk5T")}</h4>
+            <p>${tr("sk5D")}</p>
           </div>
           <div class="skill-out-the-fields">
-            <h4>Self-confidence:</h4>
-            <p>I learned that fear of owning who you are is the biggest obstacle.</p>
+            <h4>${tr("sk6T")}</h4>
+            <p>${tr("sk6D")}</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbTeaching">
-      <div class="mb-word"><span aria-hidden="true">TEACHING</span></div>
+      <div class="mb-word"><span aria-hidden="true">${tr("teachGiant")}</span></div>
       <div class="mb-body">
-        <h2 class="mb-title">Teaching</h2>
-        <p class="mb-lead">The Elzero Web School channel has been teaching programming in Arabic since 2014.</p>
+        <h2 class="mb-title">${tr("teachTitle")}</h2>
+        <p class="mb-lead">${tr("teachIntroP")}</p>
         <div class="mb-stats">
-          <div><strong>1.9M+</strong><span>Subscribers</span></div>
-          <div><strong>200M+</strong><span>Views</span></div>
-          <div><strong>2,800+</strong><span>Videos</span></div>
+          <div><strong>1.9M+</strong><span>${tr("statSubs")}</span></div>
+          <div><strong>200M+</strong><span>${tr("statViews")}</span></div>
+          <div><strong>2,800+</strong><span>${tr("statVideos")}</span></div>
         </div>
 
-        <h3 class="mb-sub">What Students Say</h3>
+        <h3 class="mb-sub">${tr("tsubSay")}</h3>
         <div class="mb-quotes">
-          <blockquote class="mb-quote"><p>“Thanks to God, and then to you, i found a good job and applied for residency in Australia.”</p><cite>Ahmad, From the JavaScript course</cite></blockquote>
-          <blockquote class="mb-quote"><p>“I already have experience in python, yet i still followed the course because it's very useful.”</p><cite>Abdallah, From the Python course</cite></blockquote>
-          <blockquote class="mb-quote"><p>“Thank you so much, May God bless your parents and reward you for this Knowledge.”</p><cite>Mia, From the React.js course</cite></blockquote>
-          <blockquote class="mb-quote"><p>“This is the first course in my life that i truly enjoyed and benefited from. i'm very happy and satisfied with my experience, thanks osama.”</p><cite>Shahd, From the C++ course</cite></blockquote>
-          <blockquote class="mb-quote"><p>“Besides your detailed explanations, the best thing about you is that you have your followers send blessings upon the prophet at the start of the video.”</p><cite>Lithy, From the HTML course</cite></blockquote>
-          <blockquote class="mb-quote"><p>“May God give you strength and reward you with all good. Honestly, you're a legend”</p><cite>Aser, From the CSS course</cite></blockquote>
+          <blockquote class="mb-quote"><p>${tr("q1Text")}</p><cite>${tr("q1Author")}</cite></blockquote>
+          <blockquote class="mb-quote"><p>${tr("q2Text")}</p><cite>${tr("q2Author")}</cite></blockquote>
+          <blockquote class="mb-quote"><p>${tr("q3Text")}</p><cite>${tr("q3Author")}</cite></blockquote>
+          <blockquote class="mb-quote"><p>${tr("q4Text")}</p><cite>${tr("q4Author")}</cite></blockquote>
+          <blockquote class="mb-quote"><p>${tr("q5Text")}</p><cite>${tr("q5Author")}</cite></blockquote>
+          <blockquote class="mb-quote"><p>${tr("q6Text")}</p><cite>${tr("q6Author")}</cite></blockquote>
         </div>
 
-        <h3 class="mb-sub">The Community</h3>
-        <p>Learning is better together. Students share projects, ask questions and help each other along the way.</p>
-        <p>Add the real links here: Telegram, Facebook group, or wherever the community lives.</p>
+        <h3 class="mb-sub">${tr("tsubComm")}</h3>
+        <p>${tr("commP1")}</p>
+        <p>${tr("commP2")}</p>
 
-        <h3 class="mb-sub">Knowledge Should Be Free</h3>
-        <p>Life is short, start learning. That is the idea behind the channel.</p>
-        <p>Full video courses in Arabic, from HTML and CSS to JavaScript, available for anyone to watch for free.</p>
+        <h3 class="mb-sub">${tr("tsubFree")}</h3>
+        <p>${tr("freeP1")}</p>
+        <p>${tr("freeP2")}</p>
         <div class="mb-links">
           <a href="https://elzero.org" target="_blank" rel="noopener">Elzero.org</a>
           <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank" rel="noopener">Elzero Web School</a>
@@ -871,31 +998,31 @@
     </section>
 
     <section class="mb-section" id="mbContact">
-      <div class="mb-word"><span aria-hidden="true">WORK WITH ME</span></div>
+      <div class="mb-word"><span aria-hidden="true">${tr("workGiant")}</span></div>
       <div class="mb-body">
-        <h2 class="mb-title">Work With Me</h2>
-        <p class="mb-lead">Let's Go</p>
+        <h2 class="mb-title">${tr("workTitle")}</h2>
+        <p class="mb-lead">${tr("letsGo")}</p>
         <form class="mb-form" id="mbForm">
           <div>
-            <label for="mbName">Your Name:</label>
-            <input type="text" id="mbName" name="name" required placeholder="Enter your name" spellcheck="false" autocomplete="name">
+            <label for="mbName">${tr("lblName")}</label>
+            <input type="text" id="mbName" name="name" required placeholder="${tr("phName")}" spellcheck="false" autocomplete="name">
           </div>
           <div>
-            <label for="mbEmail">Your Email:</label>
-            <input type="email" id="mbEmail" name="email" required placeholder="Enter your email" spellcheck="false" autocomplete="email">
+            <label for="mbEmail">${tr("lblEmail")}</label>
+            <input type="email" id="mbEmail" name="email" required placeholder="${tr("phEmail")}" spellcheck="false" autocomplete="email">
           </div>
           <div>
-            <label for="mbMessage">Your Message:</label>
-            <textarea id="mbMessage" name="message" required placeholder="Enter your message" spellcheck="false"></textarea>
+            <label for="mbMessage">${tr("lblMsg")}</label>
+            <textarea id="mbMessage" name="message" required placeholder="${tr("phMsg")}" spellcheck="false"></textarea>
           </div>
-          <button type="submit">Send Message</button>
+          <button type="submit">${tr("sendBtn")}</button>
           <p class="mb-note" id="mbNote" role="status"></p>
         </form>
       </div>
     </section>
 
     <footer class="mb-footer">
-      <p>Designed &amp; built by <strong>Osama Elzero &amp; Sabry Yousry</strong></p>
+      <p>${tr("footerCredit")} <strong>${tr("footerAuthors")}</strong></p>
       <div class="mb-social">
         <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
         <a href="https://elzero.org" target="_blank" rel="noopener" aria-label="Website"><i class="bi bi-globe"></i></a>
@@ -903,10 +1030,10 @@
     </footer>
 
     <div class="mb-popup" id="mbPopup" role="dialog" aria-modal="true" aria-labelledby="mbPopupTitle" aria-hidden="true">
-      <button class="mb-popup__close" type="button" id="mbPopupClose" aria-label="Close"><span>Close</span><i class="bi bi-x-lg"></i></button>
+      <button class="mb-popup__close" type="button" id="mbPopupClose" aria-label="${tr("close")}"><span>${tr("close")}</span><i class="bi bi-x-lg"></i></button>
       <div>
-        <h2 class="mb-popup__title" id="mbPopupTitle">Contact</h2>
-        <p class="mb-popup__sub">Pick the platform you like and send me a message.</p>
+        <h2 class="mb-popup__title" id="mbPopupTitle">${tr("contactModalTitlePlain")}</h2>
+        <p class="mb-popup__sub">${tr("contactModalSub")}</p>
       </div>
       <nav class="mb-popup__list" aria-label="Contact platforms">
         <a href="https://www.linkedin.com/in/OsamaElzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>LinkedIn</span><i class="bi bi-linkedin"></i></a>
@@ -916,7 +1043,8 @@
         <a href="https://www.instagram.com/osama_elzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>Instagram</span><i class="bi bi-instagram"></i></a>
       </nav>
     </div>
-  `;
+    `;
+  }
 
   // ===== الشيك على الطول والعرض =====
   let lastWidth = 0;
@@ -934,7 +1062,6 @@
     return Math.min(max, Math.max(min, n));
   }
 
-  // الكلمة الكبيرة بتتلاشى، وبعدها الكلام يظهر بخفة
   function updateWords() {
     const vh = window.innerHeight;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -952,7 +1079,6 @@
 
       body.style.opacity = calm ? (inn < 0.5 ? 0 : 1) : inn;
       body.style.transform = calm || inn >= 1 ? "none" : "translateY(" + (1 - inn) * 24 + "px)";
-      // الإصلاح: "auto" بدل "" عشان الفورم والزراير يشتغلوا
       body.style.pointerEvents = inn < 0.2 ? "none" : "auto";
     });
   }
@@ -969,7 +1095,6 @@
     });
   }
 
-  // ===== نافذة التواصل: فتح / قفل =====
   function togglePopup(force) {
     const popup = document.getElementById("mbPopup");
     if (!popup) return;
@@ -980,7 +1105,20 @@
   }
 
   function onKey(e) {
-    if (e.key === "Escape") togglePopup(false);
+    if (e.key === "Escape") {
+      togglePopup(false);
+      const panel = document.getElementById("mbThemePanel");
+      if (panel) panel.classList.remove("is-open");
+    }
+  }
+
+  function onDocClick(e) {
+    const panel = document.getElementById("mbThemePanel");
+    const themeBtn = document.getElementById("mbThemeBtn");
+    if (panel && themeBtn && !panel.contains(e.target) && !themeBtn.contains(e.target)) {
+      panel.classList.remove("is-open");
+      themeBtn.setAttribute("aria-expanded", "false");
+    }
   }
 
   // ===== تركيب التصميم =====
@@ -994,7 +1132,7 @@
 
     const wrapper = document.createElement("div");
     wrapper.id = wrapperId;
-    wrapper.innerHTML = mobileMarkup;
+    wrapper.innerHTML = getMobileMarkup();
     document.body.prepend(wrapper);
 
     document.documentElement.dataset.mobile = "on";
@@ -1002,14 +1140,52 @@
     onScroll();
     updateWords();
     window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("click", onDocClick);
 
-    // القايمة
     const header = document.getElementById("mbHeader");
     const burger = document.getElementById("mbBurger");
+    const themeBtn = document.getElementById("mbThemeBtn");
+    const themePanel = document.getElementById("mbThemePanel");
+
+    // قائمة الثيم والوضع واللغة في الموبايل
+    themeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      header.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+      const open = themePanel.classList.toggle("is-open");
+      themeBtn.setAttribute("aria-expanded", open);
+    });
+
+    themePanel.querySelectorAll(".mb-swatch").forEach((s) => {
+      s.addEventListener("click", () => {
+        if (window.applySiteColor) window.applySiteColor(s.dataset.color);
+      });
+    });
+
+    themePanel.querySelectorAll("[data-mode]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (window.applySiteMode) window.applySiteMode(b.dataset.mode);
+        const heroImg = document.getElementById("mbHeroImg");
+        if (heroImg) {
+          heroImg.src = b.dataset.mode === "light" ? lightImageSrc : darkImageSrc;
+        }
+      });
+    });
+
+    themePanel.querySelectorAll("[data-lang]").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (window.applySiteLanguage) window.applySiteLanguage(b.dataset.lang);
+      });
+    });
+
+    // قائمة التنقل
     burger.addEventListener("click", () => {
+      themePanel.classList.remove("is-open");
+      themeBtn.setAttribute("aria-expanded", "false");
       const open = header.classList.toggle("is-open");
       burger.setAttribute("aria-expanded", open);
     });
+
     header.querySelectorAll(".mb-menu a").forEach((link) =>
       link.addEventListener("click", () => {
         header.classList.remove("is-open");
@@ -1017,7 +1193,7 @@
       })
     );
 
-    // نافذة التواصل (رجّعتها، كانت اتمسحت)
+    // نافذة التواصل
     document.getElementById("mbContactBtn").addEventListener("click", (e) => {
       e.preventDefault();
       togglePopup(true);
@@ -1025,7 +1201,7 @@
     document.getElementById("mbPopupClose").addEventListener("click", () => togglePopup(false));
     document.addEventListener("keydown", onKey);
 
-    // الفورم (mailto)
+    // الفورم
     document.getElementById("mbForm").addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("mbName").value;
@@ -1037,12 +1213,15 @@
 
       window.location.href = "mailto:osama.elzero@gmail.com?subject=" + subject + "&body=" + body;
 
-      document.getElementById("mbNote").textContent = "Opening your email app...";
+      document.getElementById("mbNote").textContent = tr("openingMail");
       e.target.reset();
     });
 
-    // زرار الـ CV (حط الرابط الحقيقي بدل #)
-    document.getElementById("mbCv").addEventListener("click", (e) => e.preventDefault());
+    // زرار الـ CV يفتح نافذة الـ CV المشتركة
+    document.getElementById("mbCv").addEventListener("click", (e) => {
+      e.preventDefault();
+      if (typeof window.toggleCV === "function") window.toggleCV();
+    });
   }
 
   function unmount() {
@@ -1055,6 +1234,7 @@
     document.documentElement.style.removeProperty("--mb-vh");
     window.removeEventListener("scroll", onScroll);
     document.removeEventListener("keydown", onKey);
+    document.removeEventListener("click", onDocClick);
     document.body.style.overflow = "";
   }
 
@@ -1068,7 +1248,14 @@
     }
   }
 
-  // ===== التشغيل =====
+  // إعادة بناء نسخة الموبايل فوراً عند تغيير اللغة
+  window.addEventListener("site:langchange", () => {
+    if (isMobile()) {
+      unmount();
+      mount();
+    }
+  });
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", check);
   } else {

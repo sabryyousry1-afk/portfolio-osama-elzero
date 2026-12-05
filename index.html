@@ -1,307 +1,322 @@
 <!DOCTYPE html>
-<html lang="en" lang="ar">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link type="image/x-icon" rel="icon" href="osama_circle_photo_transparent.png">
     <link rel="stylesheet" href="websiteToElzero.css"> 
     <title>OSAMA | FOLIO</title>
 </head>
 <body>
-    <header class="m-header" id="mHeader" >
-        <a href="#mHero" class="logo"><span class="logo-dot"></span>Elzero</a>
-            <nav class="navigation">
-                <a href="#about" class="navi">About Me</a>
-                <a href="#do" class="navi">What I Do</a>
-                <a href="#Skills" class="navi">My Skills</a>
-                <a href="#teaching" class="navi">Teaching</a>
-                <a href="#work-with-me" class="navi">Work With Me</a>
-            </nav>
-            <a class="main-btn" id="contactMe" onclick="toggleContact(); return false;">Contact Me</a>
-      </header>
+    <header class="m-header" id="mHeader">
+        <a href="#mHero" class="logo"><span class="logo-dot"></span><span data-i18n="brand">Elzero</span></a>
+        <nav class="navigation">
+            <a href="#about" class="navi" data-i18n="navAbout">About Me</a>
+            <a href="#do" class="navi" data-i18n="navDo">What I Do</a>
+            <a href="#Skills" class="navi" data-i18n="navSkills">My Skills</a>
+            <a href="#teaching" class="navi" data-i18n="navTeaching">Teaching</a>
+            <a href="#work-with-me" class="navi" data-i18n="navWork">Work With Me</a>
+        </nav>
+        <div class="header-actions">
+            <div class="theme-picker">
+                <button class="theme-btn" id="themeBtn" type="button" aria-label="Theme settings" aria-expanded="false">
+                    <i class="bi bi-gear"></i>
+                </button>
+                <div class="theme-menu" id="themeMenu">
+                    <div class="theme-menu__section">
+                        <p class="theme-menu__title" data-i18n="themeTitle">Theme color</p>
+                        <div class="theme-menu__list" id="themeList"></div>
+                    </div>
 
-      <section class="m-hero" id="mHero">
-    <img src="osama-elzero-portfolio-bg (1).webp" alt="Osama Mohamed Portfolio Hero" class="m-hero__img" />
-    <div class="m-hero__shadow" aria-hidden="true"></div>
-    <div class="m-hero__content">
-      <h1 class="m-hero__title"><span class="outline">OSAMA MOHAMED</span></h1>
-      <h2 class="m-hero__subtitle">
-        <span class="rotator" id="heroRotator">
-          <span class="rotator__item is-active">Web Developer &amp; Educational Content Creator</span>
-          <span class="rotator__item">Teaching Programming Since 2014</span>
-          <span class="rotator__item">Founder of Elzero Web School</span>
-          <span class="rotator__item">Founder of Elzero Academy</span>
-        </span>
-      </h2>
-      <div class="m-hero__actions">
-        <div class="main-btns">
-          <a class="main-btn1" id="myWork">View My Work</a>
-          <a class="main-btn2" id="downloadCV" onclick="toggleCV(); return false;">Download CV</a>
-        </div>
-      </div>
-    </div>
-  </section>
-        <section class="about-intro" id="about" dir="ltr">
-  <div class="about-intro__sticky">
-    <h2 class="about-giant-title">ABOUT ME</h2>
+                    <div class="theme-menu__section">
+                        <p class="theme-menu__title" data-i18n="modeTitle">Mode</p>
+                        <div class="mode-switch" id="modeSwitch">
+                            <button type="button" class="mode-btn" data-mode="dark"><i class="bi bi-moon-stars"></i><span data-i18n="dark">Dark</span></button>
+                            <button type="button" class="mode-btn" data-mode="light"><i class="bi bi-sun"></i><span data-i18n="light">Light</span></button>
+                        </div>
+                    </div>
 
-    <div class="about-reveal-content">
-      <div class="side">
-        <h3 class="floatLeft-title">About Me</h3>
-        <div class="floatLeft-subs">
-          <h4 class="floatLeft-subtitle sub1">My Story</h4>
-          <h4 class="floatLeft-subtitle sub2">My Journey</h4>
-          <h4 class="floatLeft-subtitle sub3">My Skills On Graphic Design</h4>
-          <h4 class="floatLeft-subtitle sub4">My Goals</h4>
-        </div>
-      </div>
-
-     <div class="story-window">
-  <div class="story-track">
-
-    <div class="story-part">
-      <p>Osama Elzero is an Egyptian web developer and tech trainer, and one of the most prominent creators of programming educational content in the Arab world.</p>
-      <p>He started from zero and became a leading learning source for Arabic speakers without relying on an academic degree in programming.</p>
-    </div>
-
-    <div class="story-part">
-      <p>His early career was full of lessons, funny moments and difficult situations while moving between jobs, and each one taught him something real.</p>
-      <p>Along the way he discovered security gaps in systems and rediscovered his passion for programming and servers, relying on research and continuous self-learning.</p>
-      <p>In 2014 he started the Elzero Web School channel, which grew into a large library of free Arabic courses.</p>
-    </div>
-
-    <div class="story-part">
-      <p>My experience in graphic design: I started at a company, and I was afraid to say that I was a developer, because I saw the field as far too big for me. But that's a flaw in everyone: being afraid to say what they truly are.</p>
-      <p>There were two girls in the design department, the graphic design team. I was nervous because women tend to have the better taste for design, while men are the ones who go into development and programming. But once I got in, I realised they were actually doing very simple things, basics that any graphic designer, in fact anyone, would know.</p>
-      <p>Then I joined a company where, for a period, I worked as a graphic designer, until the two girls took their positions and I left. And ever since, I've been a developer.</p>
-    </div>
-
-    <div class="story-part">
-      <p>He believes programmers should keep learning deeply, so they never become a shallow middleman that AI can easily replace. Also, one of my goals is for all my courses to reach the largest possible number of people, because I'm doing this purely for the sake of God. Wishing everyone success in their field.</p>
-    </div>
-
-  </div>
-</div>
-    </div>
-  </div>
-</section>
-<section class="do-intro" id="do" dir="ltr">
-  <div class="do-intro__sticky">
-    <h2 class="do-giant-title">WHAT I DO</h2>
-
-    <div class="do-reveal-content">
-      <div class="do-side">
-        <h3 class="do-side-title">What I Do</h3>
-        <div class="do-side-subs">
-          <h4 class="do-side-sub dsub1">The Role</h4>
-          <h4 class="do-side-sub dsub2">Front End</h4>
-          <h4 class="do-side-sub dsub3">Back End</h4>
-          <h4 class="do-side-sub dsub4">How They Connect</h4>
-        </div>
-      </div>
-
-      <div class="do-window">
-        <div class="do-track">
-
-          <div class="do-part">
-            <p>A web developer turns ideas and designs into real websites and web apps that work in any browser, from the first line of code to the final page.</p>
-            <p>It is a craft of building, testing and improving until everything feels fast and simple for the visitor.</p>
-          </div>
-
-          <div class="do-part">
-            <p>The front-end is everything a visitor sees and touches: layout, colors, buttons, menus and motion.</p>
-            <p>It is built with HTML for structure, CSS for design and JavaScript for interaction, and it has to feel right on every screen size.</p>
-          </div>
-
-          <div class="do-part">
-            <p>The back-end is the part behind the curtain. It runs on a server and handles data, logins, payments and messages.</p>
-            <p>Languages such as PHP, Python or Node.js work together with a database to keep everything running.</p>
-          </div>
-
-          <div class="do-part">
-            <p>The front-end asks and the back-end answers. When a visitor sends a form, the page sends a request, the server processes it, and the result comes back as the page you see.</p>
-            <p>A developer who understands both builds sites that are fast, secure and easy to grow.</p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-        <section class="about-intro" id="Skills" dir="ltr">
-  <div class="about-intro__sticky">
-<h2 class="about-giant-title">MY SKILLS</h2>
-
-    <div class="about-reveal-content">
-      <div class="side">
-        <h3 class="floatLeft-title">My Skills</h3>
-        <div class="floatLeft-subs">
-          <h4 class="floatLeft-subtitle sub1">Front End</h4>
-          <h4 class="floatLeft-subtitle sub2">Back End</h4>
-          <h4 class="floatLeft-subtitle sub3">Out Side The Fields</h4>
-
-        </div>
-      </div>
-
-     <div class="story-window">
-  <div class="story-track">
-
-    <div class="story-part">
-      <p>Front-end development is the part of a website that users see and interact with directly: the layout, buttons, colors, and animations. I turn designs into fast, clean interfaces that work smoothly on every screen, with a focus on user experience and usability, using HTML, CSS, and JavaScript.</p>
-      <p>My front-end work is built on attention to detail. I write clean, maintainable code and test every site across mobile, tablet, and desktop so the experience stays consistent. My goal is for every visitor to feel that the site is fast, clear, and comfortable from the very first second.</p>
-    </div>
-
-    <div class="story-part">
-      <p>Back-end development is the hidden engine behind every website. It handles data processing and storage, and manages servers and databases. It connects the interface users see with real information, making sure every request is answered quickly and correctly.</p>
-      <p>In back-end work, I focus on writing clean, secure code, building clear and easy-to-use APIs, and protecting user data. My goal is for the system to be fast, stable, and easy to scale as the project grows.</p>
-    </div>
-
-    <div class="story-part">
-      <h4>Simplifying the Complex:</h4>
-      <p>I explain even the hardest concepts in a way anyone can follow.</p>
-      <h4>Self-learning:</h4>
-      <p>I started from zero and built my skills on my own, without a university degree.</p>
-      <h4>Communication:</h4>
-      <p>Years of teaching and content creation taught me to speak clearly and patiently.</p>
-      <h4>Problem-solving:</h4>
-      <p>I enjoy challenges, logic, and brain games.</p>
-      <h4>Adaptability:</h4>
-      <p>I worked in graphic design before development, and I adjust easily to any field.</p>
-      <h4>Self-confidence:</h4>
-      <p>I learned that fear of owning who you are is the biggest obstacle.</p>
-    </div>
-
-  </div>
-</div>
-    </div>
-  </div>
-</section>
-<section class="teach-intro" id="teaching" dir="ltr">
-  <div class="teach-sticky">
-    <h2 class="teach-giant-title">TEACHING</h2>
-
-    <div class="teach-reveal">
-
-      <div class="teach-side">
-        <h3 class="teach-side-title">Teaching</h3>
-        <div class="teach-subs">
-          <h4 class="teach-sub tsub1">Current Channel Stats</h4>
-          <h4 class="teach-sub tsub2">What Students Say</h4>
-          <h4 class="teach-sub tsub3">The Community</h4>
-          <h4 class="teach-sub tsub4">Knowledge Should Be Free</h4>
-        </div>
-      </div>
-
-      <div class="teach-window">
-        <div class="teach-track">
-
-          <div class="teach-part">
-            <p>The Elzero Web School channel has been teaching programming in Arabic since 2014.</p>
-            <div class="teach-stats">
-              <div><strong>1.9M+</strong><span>Subscribers</span></div>
-              <div><strong>200M+</strong><span>Views</span></div>
-              <div><strong>2,800+</strong><span>Videos</span></div>
-            </div>
-          </div>
-
-          <div class="teach-part">
-            <div class="teach-comments">
-              <blockquote class="teach-comment tc1">
-                <p>“Paste real comment number one here.”</p>
-                <cite>Name, where it came from</cite>
-              </blockquote>
-              <blockquote class="teach-comment tc2">
-                <p>“Paste real comment number two here.”</p>
-                <cite>Name, where it came from</cite>
-              </blockquote>
-              <blockquote class="teach-comment tc3">
-                <p>“Paste real comment number three here.”</p>
-                <cite>Name, where it came from</cite>
-              </blockquote>
-              <blockquote class="teach-comment tc3">
-                <p>“Paste real comment number three here.”</p>
-                <cite>Name, where it came from</cite>
-              </blockquote>
-              <blockquote class="teach-comment tc3">
-                <p>“Paste real comment number three here.”</p>
-                <cite>Name, where it came from</cite>
-              </blockquote>
-            </div>
-          </div>
-
-          <div class="teach-part">
-            <p>Learning is better together. Students share projects, ask questions and help each other along the way.</p>
-            <p>Add the real links here: Telegram, Facebook group, or wherever the community lives.</p>
-          </div>
-
-          <div class="teach-part">
-            <p>Life is short, start learning. That is the idea behind the channel.</p>
-            <p>Full video courses in Arabic, from HTML and CSS to JavaScript, available for anyone to watch for free.</p>
-            <p><a href="https://elzero.org" target="_blank" style="color: var(--color10); text-decoration: none;">Elzero.org</a>, <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank" style="color: var(--color10); text-decoration: none;">Elzero Web School</a></p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
- <section class="work-intro"  dir="ltr">
-  <div class="work-intro__sticky">
-    <h2 class="work-giant-title">WORK WITH ME</h2>
-    
-    <div class="work-reveal-content">
-      <div class="side">
-        <h3 class="floatLeft-title">Work With Me</h3>
-        <div class="floatLeft-subs">
-          <h4 class="floatLeft-subtitle sub1">Let's Go</h4>
-        </div>
-      </div>
-
-     <div class="work-window">
-  <div class="work-track">
-
-    <div class="work-part">
-        <form class="work-with-me-form" id="work-with-me">
-            <div class="form-message" id="form-message">
-                <div class="field">
-                    <label for="name">Your Name:</label>
-                    <input type="text" id="name" name="name" required placeholder="Enter your name" spellcheck="false">
-                </div>
-                <div class="field">
-                    <label for="email">Your Email:</label>
-                    <input type="email" id="email" name="email" required placeholder="Enter your email" spellcheck="false">
+                    <div class="theme-menu__section">
+                        <p class="theme-menu__title" data-i18n="langTitle">Language</p>
+                        <div class="mode-switch" id="langSwitch">
+                            <button type="button" class="mode-btn" data-lang="en">EN</button>
+                            <button type="button" class="mode-btn" data-lang="ar">عربي</button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="field-message">
-                <label for="message">Your Message:</label>
-                <textarea id="message" name="message" required placeholder="Enter your message" spellcheck="false"></textarea>
-            </div>
-            <button type="submit" id="send-message-btn">Send Message</button>
-        </form>
-    </div>
-       
-   </div>
-    </div>
-</div>
-  
-</section>
-<hr style="color: #3b3b3b94; font-size: 1px;">
-<footer class="footer">
-    <div class="footer-content">
-        <p>Designed &amp; built by <strong>Osama Elzero & Sabry Yousry</strong></p>
-        <div class="social-links">
-            <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank"><i class="bi bi-youtube"></i></a>
-            <a href="https://elzero.org" target="_blank"><i class="bi bi-globe"></i></a>
+            <a class="main-btn" id="contactMe" onclick="toggleContact(); return false;" data-i18n="contactMe">Contact Me</a>
         </div>
-    </div>
-  </footer>
-<script src="websiteToElzero.js"></script>
-<script src="websiteToElzero-mobile.js"></script>
+    </header>
+
+    <section class="m-hero" id="mHero">
+        <img src="osama-elzero-portfolio-bg (1).webp" alt="Osama Mohamed Portfolio Hero" class="m-hero__img m-hero__img--dark" />
+        <img src="watermarked_img_13748006725721839874.jpg" alt="Osama Mohamed Portfolio Hero" class="m-hero__img m-hero__img--light" loading="lazy" />
+        <div class="m-hero__shadow" aria-hidden="true"></div>
+        <div class="m-hero__content">
+            <h1 class="m-hero__title"><span class="outline" data-i18n="heroName">OSAMA MOHAMED</span></h1>
+            <h2 class="m-hero__subtitle">
+                <span class="rotator" id="heroRotator">
+                    <span class="rotator__item is-active" data-i18n="rotator1">Web Developer &amp; Educational Content Creator</span>
+                    <span class="rotator__item" data-i18n="rotator2">Teaching Programming Since 2014</span>
+                    <span class="rotator__item" data-i18n="rotator3">Founder of Elzero Web School</span>
+                    <span class="rotator__item" data-i18n="rotator4">Founder of Elzero Academy</span>
+                </span>
+            </h2>
+            <div class="m-hero__actions">
+                <div class="main-btns">
+                    <a class="main-btn1" id="myWork" data-i18n="viewWork">View My Work</a>
+                    <a class="main-btn2" id="downloadCV" onclick="toggleCV(); return false;" data-i18n="downloadCV">Download CV</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-intro" id="about">
+        <div class="about-intro__sticky">
+            <h2 class="about-giant-title" data-i18n="aboutGiant">ABOUT ME</h2>
+
+            <div class="about-reveal-content">
+                <div class="side">
+                    <h3 class="floatLeft-title" data-i18n="aboutTitle">About Me</h3>
+                    <div class="floatLeft-subs">
+                        <h4 class="floatLeft-subtitle sub1" data-i18n="subStory">My Story</h4>
+                        <h4 class="floatLeft-subtitle sub2" data-i18n="subJourney">My Journey</h4>
+                        <h4 class="floatLeft-subtitle sub3" data-i18n="subDesign">My Skills On Graphic Design</h4>
+                        <h4 class="floatLeft-subtitle sub4" data-i18n="subGoals">My Goals</h4>
+                    </div>
+                </div>
+
+                <div class="story-window">
+                    <div class="story-track">
+                        <div class="story-part">
+                            <p data-i18n="storyP1">Osama Elzero is an Egyptian web developer and tech trainer, and one of the most prominent creators of programming educational content in the Arab world.</p>
+                            <p data-i18n="storyP2">He started from zero and became a leading learning source for Arabic speakers without relying on an academic degree in programming.</p>
+                        </div>
+
+                        <div class="story-part">
+                            <p data-i18n="journeyP1">His early career was full of lessons, funny moments and difficult situations while moving between jobs, and each one taught him something real.</p>
+                            <p data-i18n="journeyP2">Along the way he discovered security gaps in systems and rediscovered his passion for programming and servers, relying on research and continuous self-learning.</p>
+                            <p data-i18n="journeyP3">In 2014 he started the Elzero Web School channel, which grew into a large library of free Arabic courses.</p>
+                        </div>
+
+                        <div class="story-part">
+                            <p data-i18n="designP1">My experience in graphic design: I started at a company, and I was afraid to say that I was a developer, because I saw the field as far too big for me. But that's a flaw in everyone: being afraid to say what they truly are.</p>
+                            <p data-i18n="designP2">There were two girls in the design department, the graphic design team. I was nervous because women tend to have the better taste for design, while men are the ones who go into development and programming. But once I got in, I realised they were actually doing very simple things, basics that any graphic designer, in fact anyone, would know.</p>
+                            <p data-i18n="designP3">Then I joined a company where, for a period, I worked as a graphic designer, until the two girls took their positions and I left. And ever since, I've been a developer.</p>
+                        </div>
+
+                        <div class="story-part">
+                            <p data-i18n="goalsP1">He believes programmers should keep learning deeply, so they never become a shallow middleman that AI can easily replace. Also, one of my goals is for all my courses to reach the largest possible number of people, because I'm doing this purely for the sake of God. Wishing everyone success in their field.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="do-intro" id="do">
+        <div class="do-intro__sticky">
+            <h2 class="do-giant-title" data-i18n="doGiant">WHAT I DO</h2>
+
+            <div class="do-reveal-content">
+                <div class="do-side">
+                    <h3 class="do-side-title" data-i18n="doTitle">What I Do</h3>
+                    <div class="do-side-subs">
+                        <h4 class="do-side-sub dsub1" data-i18n="dsubRole">The Role</h4>
+                        <h4 class="do-side-sub dsub2" data-i18n="dsubFront">Front End</h4>
+                        <h4 class="do-side-sub dsub3" data-i18n="dsubBack">Back End</h4>
+                        <h4 class="do-side-sub dsub4" data-i18n="dsubConnect">How They Connect</h4>
+                    </div>
+                </div>
+
+                <div class="do-window">
+                    <div class="do-track">
+                        <div class="do-part">
+                            <p data-i18n="roleP1">A web developer turns ideas and designs into real websites and web apps that work in any browser, from the first line of code to the final page.</p>
+                            <p data-i18n="roleP2">It is a craft of building, testing and improving until everything feels fast and simple for the visitor.</p>
+                        </div>
+
+                        <div class="do-part">
+                            <p data-i18n="frontP1">The front-end is everything a visitor sees and touches: layout, colors, buttons, menus and motion.</p>
+                            <p data-i18n="frontP2">It is built with HTML for structure, CSS for design and JavaScript for interaction, and it has to feel right on every screen size.</p>
+                        </div>
+
+                        <div class="do-part">
+                            <p data-i18n="backP1">The back-end is the part behind the curtain. It runs on a server and handles data, logins, payments and messages.</p>
+                            <p data-i18n="backP2">Languages such as PHP, Python or Node.js work together with a database to keep everything running.</p>
+                        </div>
+
+                        <div class="do-part">
+                            <p data-i18n="connectP1">The front-end asks and the back-end answers. When a visitor sends a form, the page sends a request, the server processes it, and the result comes back as the page you see.</p>
+                            <p data-i18n="connectP2">A developer who understands both builds sites that are fast, secure and easy to grow.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-intro" id="Skills">
+        <div class="about-intro__sticky">
+            <h2 class="about-giant-title" data-i18n="skillsGiant">MY SKILLS</h2>
+
+            <div class="about-reveal-content">
+                <div class="side">
+                    <h3 class="floatLeft-title" data-i18n="skillsTitle">My Skills</h3>
+                    <div class="floatLeft-subs">
+                        <h4 class="floatLeft-subtitle sub1" data-i18n="dsubFront">Front End</h4>
+                        <h4 class="floatLeft-subtitle sub2" data-i18n="dsubBack">Back End</h4>
+                        <h4 class="floatLeft-subtitle sub3" data-i18n="skOutTitle">Out Side The Fields</h4>
+                    </div>
+                </div>
+
+                <div class="story-window">
+                    <div class="story-track">
+                        <div class="story-part">
+                            <p data-i18n="skFrontP1">Front-end development is the part of a website that users see and interact with directly: the layout, buttons, colors, and animations. I turn designs into fast, clean interfaces that work smoothly on every screen, with a focus on user experience and usability, using HTML, CSS, and JavaScript.</p>
+                            <p data-i18n="skFrontP2">My front-end work is built on attention to detail. I write clean, maintainable code and test every site across mobile, tablet, and desktop so the experience stays consistent. My goal is for every visitor to feel that the site is fast, clear, and comfortable from the very first second.</p>
+                        </div>
+
+                        <div class="story-part">
+                            <p data-i18n="skBackP1">Back-end development is the hidden engine behind every website. It handles data processing and storage, and manages servers and databases. It connects the interface users see with real information, making sure every request is answered quickly and correctly.</p>
+                            <p data-i18n="skBackP2">In back-end work, I focus on writing clean, secure code, building clear and easy-to-use APIs, and protecting user data. My goal is for the system to be fast, stable, and easy to scale as the project grows.</p>
+                        </div>
+
+                        <div class="story-part">
+                            <h4 data-i18n="sk1T">Simplifying the Complex:</h4>
+                            <p data-i18n="sk1D">I explain even the hardest concepts in a way anyone can follow.</p>
+                            <h4 data-i18n="sk2T">Self-learning:</h4>
+                            <p data-i18n="sk2D">I started from zero and built my skills on my own, without a university degree.</p>
+                            <h4 data-i18n="sk3T">Communication:</h4>
+                            <p data-i18n="sk3D">Years of teaching and content creation taught me to speak clearly and patiently.</p>
+                            <h4 data-i18n="sk4T">Problem-solving:</h4>
+                            <p data-i18n="sk4D">I enjoy challenges, logic, and brain games.</p>
+                            <h4 data-i18n="sk5T">Adaptability:</h4>
+                            <p data-i18n="sk5D">I worked in graphic design before development, and I adjust easily to any field.</p>
+                            <h4 data-i18n="sk6T">Self-confidence:</h4>
+                            <p data-i18n="sk6D">I learned that fear of owning who you are is the biggest obstacle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="teach-intro" id="teaching">
+        <div class="teach-sticky">
+            <h2 class="teach-giant-title" data-i18n="teachGiant">TEACHING</h2>
+
+            <div class="teach-reveal">
+                <div class="teach-side">
+                    <h3 class="teach-side-title" data-i18n="teachTitle">Teaching</h3>
+                    <div class="teach-subs">
+                        <h4 class="teach-sub tsub1" data-i18n="tsubStats">Current Channel Stats</h4>
+                        <h4 class="teach-sub tsub2" data-i18n="tsubSay">What Students Say</h4>
+                        <h4 class="teach-sub tsub3" data-i18n="tsubComm">The Community</h4>
+                        <h4 class="teach-sub tsub4" data-i18n="tsubFree">Knowledge Should Be Free</h4>
+                    </div>
+                </div>
+
+                <div class="teach-window">
+                    <div class="teach-track">
+                        <div class="teach-part">
+                            <p data-i18n="teachIntroP">The Elzero Web School channel has been teaching programming in Arabic since 2014.</p>
+                            <div class="teach-stats">
+                                <div><strong>1.9M+</strong><span data-i18n="statSubs">Subscribers</span></div>
+                                <div><strong>200M+</strong><span data-i18n="statViews">Views</span></div>
+                                <div><strong>2,800+</strong><span data-i18n="statVideos">Videos</span></div>
+                            </div>
+                        </div>
+
+                        <div class="teach-part">
+                            <div class="teach-comments">
+                                <blockquote class="teach-comment tc1">
+                                    <p data-i18n="q1Text">“Thanks to God, and then to you, I found a good job and applied for residency in Australia.”</p>
+                                    <cite data-i18n="q1Author">Ahmad, From the JavaScript course</cite>
+                                </blockquote>
+                                <blockquote class="teach-comment tc2">
+                                    <p data-i18n="q2Text">“I already have experience in Python, yet I still followed the course because it's very useful.”</p>
+                                    <cite data-i18n="q2Author">Abdallah, From the Python course</cite>
+                                </blockquote>
+                                <blockquote class="teach-comment tc3">
+                                    <p data-i18n="q3Text">“Thank you so much, May God bless your parents and reward you for this knowledge.”</p>
+                                    <cite data-i18n="q3Author">Mia, From the React.js course</cite>
+                                </blockquote>
+                            </div>
+                        </div>
+
+                        <div class="teach-part">
+                            <p data-i18n="commP1">Learning is better together. Students share projects, ask questions and help each other along the way.</p>
+                            <p data-i18n="commP2">Join the community on Telegram, Facebook group, or YouTube to connect with thousands of developers.</p>
+                        </div>
+
+                        <div class="teach-part">
+                            <p data-i18n="freeP1">Life is short, start learning. That is the idea behind the channel.</p>
+                            <p data-i18n="freeP2">Full video courses in Arabic, from HTML and CSS to JavaScript, available for anyone to watch for free.</p>
+                            <p><a href="https://elzero.org" target="_blank" style="color: var(--color10); text-decoration: none;">Elzero.org</a>, <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank" style="color: var(--color10); text-decoration: none;">Elzero Web School</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="work-intro" id="work-with-me">
+        <div class="work-intro__sticky">
+            <h2 class="work-giant-title" data-i18n="workGiant">WORK WITH ME</h2>
+            
+            <div class="work-reveal-content">
+                <div class="side">
+                    <h3 class="floatLeft-title" data-i18n="workTitle">Work With Me</h3>
+                    <div class="floatLeft-subs">
+                        <h4 class="floatLeft-subtitle sub1" data-i18n="letsGo">Let's Go</h4>
+                    </div>
+                </div>
+
+                <div class="work-window">
+                    <div class="work-track">
+                        <div class="work-part">
+                            <form class="work-with-me-form" id="work-with-me">
+                                <div class="form-message" id="form-message">
+                                    <div class="field">
+                                        <label for="name" data-i18n="lblName">Your Name:</label>
+                                        <input type="text" id="name" name="name" required placeholder="Enter your name" data-i18n-placeholder="phName" spellcheck="false">
+                                    </div>
+                                    <div class="field">
+                                        <label for="email" data-i18n="lblEmail">Your Email:</label>
+                                        <input type="email" id="email" name="email" required placeholder="Enter your email" data-i18n-placeholder="phEmail" spellcheck="false">
+                                    </div>
+                                </div>
+                                <div class="field-message">
+                                    <label for="message" data-i18n="lblMsg">Your Message:</label>
+                                    <textarea id="message" name="message" required placeholder="Enter your message" data-i18n-placeholder="phMsg" spellcheck="false"></textarea>
+                                </div>
+                                <button type="submit" id="send-message-btn" data-i18n="sendBtn">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr style="color: #3b3b3b94; font-size: 1px;">
+    <footer class="footer">
+        <div class="footer-content">
+            <p><span data-i18n="footerCredit">Designed &amp; built by</span> <strong data-i18n="footerAuthors">Osama Elzero &amp; Sabry Yousry</strong></p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank"><i class="bi bi-youtube"></i></a>
+                <a href="https://elzero.org" target="_blank"><i class="bi bi-globe"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="websiteToElzero.js"></script>
+    <script src="websiteToElzero-mobile.js"></script>
 </body>
 </html>
-
-<!--   Ya rab y3gbak ya ostaz osama   -->
