@@ -28,8 +28,6 @@
       overflow-x: hidden;
     }
 
-
-    /* ===== كل الستايل تحت جوه #${wrapperId} (اسمه متكتب مرة واحدة بس هنا) ===== */
     #${wrapperId} {
       font-family: "Inter", system-ui, sans-serif;
       color: var(--mb-text);
@@ -153,11 +151,11 @@
         color: var(--mb-muted);
         border-bottom: 1px solid var(--mb-line);
         transition: color 0.25s ease;
-}
+      }
 
-.mb-menu a:hover {
-  color: var(--mb-accent);
-}
+      .mb-menu a:hover {
+        color: var(--mb-accent);
+      }
 
       .mb-menu a.mb-menu__cta {
         margin-top: 18px;
@@ -243,27 +241,26 @@
         font-weight: 600;
         color: var(--mb-bg);
         background: var(--mb-accent);
-          transition: opacity 0.25s ease, transform 0.25s ease;
-
+        transition: opacity 0.25s ease, transform 0.25s ease;
       }
-          .mb-btn:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
-}
+
+      .mb-btn:hover {
+        opacity: 0.92;
+        transform: translateY(-1px);
+      }
 
       .mb-btn--ghost {
         color: var(--mb-text);
         background: rgba(11,13,15,.6);
         border: 1px solid rgba(255,255,255,.22);
-         transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
-
+        transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
       }
-         .mb-btn--ghost:hover {
-  border-color: var(--color10);
-  color: var(--color10);
-  transform: translateY(-1px);
-}
-    
+
+      .mb-btn--ghost:hover {
+        border-color: var(--mb-accent);
+        color: var(--mb-accent);
+        transform: translateY(-1px);
+      }
 
       /* ---- الأقسام ---- */
 
@@ -272,25 +269,22 @@
         scroll-margin-top: 0;
       }
 
-      /* الكلمة الكبيرة: ثابتة في نص الشاشة، والكلام بيطلع من تحت ويعدّي وراها
-         وهي بتتلاشى (الحركة بتتحكم فيها الجافا سكريبت) */
       .mb-word {
         position: sticky;
         top: 0;
         z-index: 2;
         height: var(--mb-vh);
-        margin-bottom: calc(var(--mb-vh) * -1); /* الكلام يبدأ من نفس مكان الكلمة (وراها) */
+        margin-bottom: calc(var(--mb-vh) * -1);
         display: grid;
         place-items: center;
         overflow: hidden;
         pointer-events: none;
       }
 
-      /* الكلام: مخفي أول ما تدخل القسم، وبيظهر بخفة بعد ما الكلمة تتلاشى (من الجافا سكريبت) */
+      /* الكلام: مخفي أول ما تدخل القسم، والجافا سكريبت هي اللي بتتحكم في الظهور وفي pointer-events */
       .mb-body {
         padding-top: calc(var(--mb-vh) * 0.6);
         opacity: 0;
-        pointer-events: none;
         will-change: opacity, transform;
       }
 
@@ -340,8 +334,6 @@
         margin-top: 10px;
       }
 
-      /* قصتي: خط زمني (المحتوى فعلاً بالترتيب) */
-
       .mb-timeline {
         margin-top: 30px;
         padding-left: 24px;
@@ -366,8 +358,6 @@
         box-shadow: 0 0 0 5px var(--mb-bg);
       }
 
-      /* ماذا أفعل: صفوف بخطوط فاصلة */
-
       .mb-rows {
         margin-top: 28px;
       }
@@ -386,7 +376,7 @@
       .mb-skill {
         margin-top: 28px;
         padding: 24px 22px;
-        background:  #12171c50;
+        background: #12171c50;
         border: 1px solid var(--mb-line);
         border-radius: 20px;
       }
@@ -430,8 +420,15 @@
         margin: 4px 0 0;
         color: var(--mb-muted);
       }
-      .skill-out-the-fields{
+
+      .skill-out-the-fields {
         margin-top: 20px;
+      }
+
+      .skill-out-the-fields h4 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--mb-text);
       }
 
       /* التدريس */
@@ -513,7 +510,7 @@
         font-weight: 600;
       }
 
-      /* الفورم (بنلغي مقاسات الديسكتوب 300px و636px) */
+      /* الفورم */
 
       .mb-form {
         margin-top: 28px;
@@ -599,6 +596,7 @@
         gap: 22px;
         font-size: 1.4rem;
       }
+
       /* ---- نافذة التواصل ---- */
 
       .mb-popup {
@@ -624,7 +622,6 @@
         visibility: visible;
       }
 
-      /* شريط الإغلاق: ثابت فوق حتى لو النافذة اتسكرولت */
       .mb-popup__close {
         position: sticky;
         top: 0;
@@ -696,7 +693,6 @@
       .mb-popup__link:active i {
         color: var(--mb-accent);
       }
-
     }
   `;
 
@@ -731,167 +727,165 @@
     <section class="mb-section" id="mbAbout">
       <div class="mb-word"><span aria-hidden="true">ABOUT ME</span></div>
       <div class="mb-body">
-      <h2 class="mb-title">About Me</h2>
-      <div class="mb-rows">
-        <div class="mb-row">
-          <h3>My Story</h3>
-          <p>Osama Elzero is an Egyptian web developer and tech trainer, and one of the most prominent creators of programming educational content in the Arab world.</p>
-          <p>He started from zero and became a leading learning source for Arabic speakers without relying on an academic degree in programming.</p>
+        <h2 class="mb-title">About Me</h2>
+        <div class="mb-rows">
+          <div class="mb-row">
+            <h3>My Story</h3>
+            <p>Osama Elzero is an Egyptian web developer and tech trainer, and one of the most prominent creators of programming educational content in the Arab world.</p>
+            <p>He started from zero and became a leading learning source for Arabic speakers without relying on an academic degree in programming.</p>
+          </div>
+          <div class="mb-row">
+            <h3>My Journey</h3>
+            <p>His early career was full of lessons, funny moments and difficult situations while moving between jobs, and each one taught him something real.</p>
+            <p>Along the way he discovered security gaps in systems and rediscovered his passion for programming and servers, relying on research and continuous self-learning.</p>
+            <p>In 2014 he started the Elzero Web School channel, which grew into a large library of free Arabic courses.</p>
+          </div>
+          <div class="mb-row">
+            <h3>My Skills On Graphic Design</h3>
+            <p>My experience in graphic design: I started at a company, and I was afraid to say that I was a developer, because I saw the field as far too big for me. But that's a flaw in everyone: being afraid to say what they truly are.</p>
+            <p>There were two girls in the design department, the graphic design team. I was nervous because women tend to have the better taste for design, while men are the ones who go into development and programming. But once I got in, I realised they were actually doing very simple things, basics that any graphic designer, in fact anyone, would know.</p>
+            <p>Then I joined a company where, for a period, I worked as a graphic designer, until the two girls took their positions and I left. And ever since, I've been a developer.</p>
+          </div>
+          <div class="mb-row">
+            <h3>My Goals</h3>
+            <p>He believes programmers should keep learning deeply, so they never become a shallow middleman that AI can easily replace. Also, one of my goals is for all my courses to reach the largest possible number of people, because I'm doing this purely for the sake of God. Wishing everyone success in their field.</p>
+          </div>
         </div>
-        <div class="mb-row">
-          <h3>My Journey</h3>
-          <p>His early career was full of lessons, funny moments and difficult situations while moving between jobs, and each one taught him something real.</p>
-          <p>Along the way he discovered security gaps in systems and rediscovered his passion for programming and servers, relying on research and continuous self-learning.</p>
-          <p>In 2014 he started the Elzero Web School channel, which grew into a large library of free Arabic courses.</p>
-        </div>
-        <div class="mb-row">
-          <h3>My Skills On Graphic Design</h3>
-          <p>My experience in graphic design: I started at a company, and I was afraid to say that I was a developer, because I saw the field as far too big for me. But that's a flaw in everyone: being afraid to say what they truly are.</p>
-          <p>There were two girls in the design department, the graphic design team. I was nervous because women tend to have the better taste for design, while men are the ones who go into development and programming. But once I got in, I realised they were actually doing very simple things, basics that any graphic designer, in fact anyone, would know.</p>
-          <p>Then I joined a company where, for a period, I worked as a graphic designer, until the two girls took their positions and I left. And ever since, I've been a developer.</p>
-        </div>
-        <div class="mb-row">
-          <h3>My Goals</h3>
-          <p>He believes programmers should keep learning deeply, so they never become a shallow middleman that AI can easily replace. Also, one of my goals is for all my courses to reach the largest possible number of people, because I'm doing this purely for the sake of God. Wishing everyone success in their field.</p>
-        </div>
-      </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbDo">
       <div class="mb-word"><span aria-hidden="true">WHAT I DO</span></div>
       <div class="mb-body">
-      <h2 class="mb-title">What I Do</h2>
-      <div class="mb-rows">
-        <div class="mb-row">
-          <h3>The Role</h3>
-          <p>A web developer turns ideas and designs into real websites and web apps that work in any browser, from the first line of code to the final page.</p>
-          <p>It is a craft of building, testing and improving until everything feels fast and simple for the visitor.</p>
+        <h2 class="mb-title">What I Do</h2>
+        <div class="mb-rows">
+          <div class="mb-row">
+            <h3>The Role</h3>
+            <p>A web developer turns ideas and designs into real websites and web apps that work in any browser, from the first line of code to the final page.</p>
+            <p>It is a craft of building, testing and improving until everything feels fast and simple for the visitor.</p>
+          </div>
+          <div class="mb-row">
+            <h3>Front End</h3>
+            <p>The front-end is everything a visitor sees and touches: layout, colors, buttons, menus and motion.</p>
+            <p>It is built with HTML for structure, CSS for design and JavaScript for interaction, and it has to feel right on every screen size.</p>
+          </div>
+          <div class="mb-row">
+            <h3>Back End</h3>
+            <p>The back-end is the part behind the curtain. It runs on a server and handles data, logins, payments and messages.</p>
+            <p>Languages such as PHP, Python or Node.js work together with a database to keep everything running.</p>
+          </div>
+          <div class="mb-row">
+            <h3>How They Connect</h3>
+            <p>The front-end asks and the back-end answers. When a visitor sends a form, the page sends a request, the server processes it, and the result comes back as the page you see.</p>
+            <p>A developer who understands both builds sites that are fast, secure and easy to grow.</p>
+          </div>
         </div>
-        <div class="mb-row">
-          <h3>Front End</h3>
-          <p>The front-end is everything a visitor sees and touches: layout, colors, buttons, menus and motion.</p>
-          <p>It is built with HTML for structure, CSS for design and JavaScript for interaction, and it has to feel right on every screen size.</p>
-        </div>
-        <div class="mb-row">
-          <h3>Back End</h3>
-          <p>The back-end is the part behind the curtain. It runs on a server and handles data, logins, payments and messages.</p>
-          <p>Languages such as PHP, Python or Node.js work together with a database to keep everything running.</p>
-        </div>
-        <div class="mb-row">
-          <h3>How They Connect</h3>
-          <p>The front-end asks and the back-end answers. When a visitor sends a form, the page sends a request, the server processes it, and the result comes back as the page you see.</p>
-          <p>A developer who understands both builds sites that are fast, secure and easy to grow.</p>
-        </div>
-      </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbSkills">
-      <div class="mb-word"><span aria-hidden="true">MY SKILLLS</span></div>
+      <div class="mb-word"><span aria-hidden="true">MY SKILLS</span></div>
       <div class="mb-body">
-      <h2 class="mb-title">My Skills</h2>
+        <h2 class="mb-title">My Skills</h2>
 
-      <div class="mb-skill">
-        <i class="bi bi-code-slash"></i>
-        <h3>Front End</h3>
-        <p>Front-end development is the part of a website that users see and interact with directly: the layout, buttons, colors, and animations. I turn designs into fast, clean interfaces that work smoothly on every screen, with a focus on user experience and usability, using HTML, CSS, and JavaScript.</p>
-        <p>My front-end work is built on attention to detail. I write clean, maintainable code and test every site across mobile, tablet, and desktop so the experience stays consistent. My goal is for every visitor to feel that the site is fast, clear, and comfortable from the very first second.</p>
-      </div>
+        <div class="mb-skill">
+          <i class="bi bi-code-slash"></i>
+          <h3>Front End</h3>
+          <p>Front-end development is the part of a website that users see and interact with directly: the layout, buttons, colors, and animations. I turn designs into fast, clean interfaces that work smoothly on every screen, with a focus on user experience and usability, using HTML, CSS, and JavaScript.</p>
+          <p>My front-end work is built on attention to detail. I write clean, maintainable code and test every site across mobile, tablet, and desktop so the experience stays consistent. My goal is for every visitor to feel that the site is fast, clear, and comfortable from the very first second.</p>
+        </div>
 
-      <div class="mb-skill">
-        <i class="bi bi-hdd-stack"></i>
-        <h3>Back End</h3>
-        <p>Back-end development is the hidden engine behind every website. It handles data processing and storage, and manages servers and databases. It connects the interface users see with real information, making sure every request is answered quickly and correctly.</p>
-        <p>In back-end work, I focus on writing clean, secure code, building clear and easy-to-use APIs, and protecting user data. My goal is for the system to be fast, stable, and easy to scale as the project grows.</p>
-      </div>
+        <div class="mb-skill">
+          <i class="bi bi-hdd-stack"></i>
+          <h3>Back End</h3>
+          <p>Back-end development is the hidden engine behind every website. It handles data processing and storage, and manages servers and databases. It connects the interface users see with real information, making sure every request is answered quickly and correctly.</p>
+          <p>In back-end work, I focus on writing clean, secure code, building clear and easy-to-use APIs, and protecting user data. My goal is for the system to be fast, stable, and easy to scale as the project grows.</p>
+        </div>
 
-      <div class="mb-skill">
-      <i class="bi bi-lightbulb"></i>
-        <h3>Out Side The Fields</h3>
-        <div class="skills-out-the-fields">
+        <div class="mb-skill">
+          <i class="bi bi-lightbulb"></i>
+          <h3>Out Side The Fields</h3>
           <div class="skill-out-the-fields">
-          <h4>Simplifying the Complex:</h4>
-          <p>I explain even the hardest concepts in a way anyone can follow.</p>
+            <h4>Simplifying the Complex:</h4>
+            <p>I explain even the hardest concepts in a way anyone can follow.</p>
+          </div>
+          <div class="skill-out-the-fields">
+            <h4>Self-learning:</h4>
+            <p>I started from zero and built my skills on my own, without a university degree.</p>
+          </div>
+          <div class="skill-out-the-fields">
+            <h4>Communication:</h4>
+            <p>Years of teaching and content creation taught me to speak clearly and patiently.</p>
+          </div>
+          <div class="skill-out-the-fields">
+            <h4>Problem-solving:</h4>
+            <p>I enjoy challenges, logic, and brain games.</p>
+          </div>
+          <div class="skill-out-the-fields">
+            <h4>Adaptability:</h4>
+            <p>I worked in graphic design before development, and I adjust easily to any field.</p>
+          </div>
+          <div class="skill-out-the-fields">
+            <h4>Self-confidence:</h4>
+            <p>I learned that fear of owning who you are is the biggest obstacle.</p>
+          </div>
         </div>
-        <div class="skill-out-the-fields">
-          <h4>Self-learning:</h4>
-          <p>I started from zero and built my skills on my own, without a university degree.</p>
-        </div>
-        <div class="skill-out-the-fields">
-          <h4>Communication:</h4>
-          <p>Years of teaching and content creation taught me to speak clearly and patiently.</p>
-        </div>
-        <div class="skill-out-the-fields">
-          <h4>Problem-solving:</h4>
-          <p>I enjoy challenges, logic, and brain games.</p>
-        <div class="skill-out-the-fields">
-          <h4>Adaptability:</h4>
-          <p>I worked in graphic design before development, and I adjust easily to any field.</p>
-        </div>
-        <div class="skill-out-the-fields">
-          <h4>Self-confidence:</h4>
-          <p>I learned that fear of owning who you are is the biggest obstacle.</p>
-        </div>  
-        </div>
-
-      </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbTeaching">
       <div class="mb-word"><span aria-hidden="true">TEACHING</span></div>
       <div class="mb-body">
-      <h2 class="mb-title">Teaching</h2>
-      <p class="mb-lead">The Elzero Web School channel has been teaching programming in Arabic since 2014.</p>
-      <div class="mb-stats">
-        <div><strong>1.9M+</strong><span>Subscribers</span></div>
-        <div><strong>200M+</strong><span>Views</span></div>
-        <div><strong>2,800+</strong><span>Videos</span></div>
-      </div>
+        <h2 class="mb-title">Teaching</h2>
+        <p class="mb-lead">The Elzero Web School channel has been teaching programming in Arabic since 2014.</p>
+        <div class="mb-stats">
+          <div><strong>1.9M+</strong><span>Subscribers</span></div>
+          <div><strong>200M+</strong><span>Views</span></div>
+          <div><strong>2,800+</strong><span>Videos</span></div>
+        </div>
 
-      <h3 class="mb-sub">What Students Say</h3>
-      <div class="mb-quotes">
-        <blockquote class="mb-quote"><p>“Paste real comment number one here.”</p><cite>Name, where it came from</cite></blockquote>
-        <blockquote class="mb-quote"><p>“Paste real comment number two here.”</p><cite>Name, where it came from</cite></blockquote>
-        <blockquote class="mb-quote"><p>“Paste real comment number three here.”</p><cite>Name, where it came from</cite></blockquote>
-      </div>
+        <h3 class="mb-sub">What Students Say</h3>
+        <div class="mb-quotes">
+          <blockquote class="mb-quote"><p>“Paste real comment number one here.”</p><cite>Name, where it came from</cite></blockquote>
+          <blockquote class="mb-quote"><p>“Paste real comment number two here.”</p><cite>Name, where it came from</cite></blockquote>
+          <blockquote class="mb-quote"><p>“Paste real comment number three here.”</p><cite>Name, where it came from</cite></blockquote>
+        </div>
 
-      <h3 class="mb-sub">The Community</h3>
-      <p>Learning is better together. Students share projects, ask questions and help each other along the way.</p>
-      <p>Add the real links here: Telegram, Facebook group, or wherever the community lives.</p>
+        <h3 class="mb-sub">The Community</h3>
+        <p>Learning is better together. Students share projects, ask questions and help each other along the way.</p>
+        <p>Add the real links here: Telegram, Facebook group, or wherever the community lives.</p>
 
-      <h3 class="mb-sub">Knowledge Should Be Free</h3>
-      <p>Life is short, start learning. That is the idea behind the channel.</p>
-      <p>Full video courses in Arabic, from HTML and CSS to JavaScript, available for anyone to watch for free.</p>
-      <div class="mb-links">
-        <a href="https://elzero.org" target="_blank" rel="noopener">Elzero.org</a>
-        <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank" rel="noopener">Elzero Web School</a>
-      </div>
+        <h3 class="mb-sub">Knowledge Should Be Free</h3>
+        <p>Life is short, start learning. That is the idea behind the channel.</p>
+        <p>Full video courses in Arabic, from HTML and CSS to JavaScript, available for anyone to watch for free.</p>
+        <div class="mb-links">
+          <a href="https://elzero.org" target="_blank" rel="noopener">Elzero.org</a>
+          <a href="https://www.youtube.com/@ElzeroWebSchool" target="_blank" rel="noopener">Elzero Web School</a>
+        </div>
       </div>
     </section>
 
     <section class="mb-section" id="mbContact">
       <div class="mb-word"><span aria-hidden="true">WORK WITH ME</span></div>
       <div class="mb-body">
-      <h2 class="mb-title">Work With Me</h2>
-      <p class="mb-lead">Let's Go</p>
-      <form class="mb-form" id="mbForm">
-        <div>
-          <label for="mbName">Your Name:</label>
-          <input type="text" id="mbName" name="name" required placeholder="Enter your name" spellcheck="false" autocomplete="name">
-        </div>
-        <div>
-          <label for="mbEmail">Your Email:</label>
-          <input type="email" id="mbEmail" name="email" required placeholder="Enter your email" spellcheck="false" autocomplete="email">
-        </div>
-        <div>
-          <label for="mbMessage">Your Message:</label>
-          <textarea id="mbMessage" name="message" required placeholder="Enter your message" spellcheck="false"></textarea>
-        </div>
-        <button type="submit">Send Message</button>
-        <p class="mb-note" id="mbNote" role="status"></p>
-      </form>
+        <h2 class="mb-title">Work With Me</h2>
+        <p class="mb-lead">Let's Go</p>
+        <form class="mb-form" id="mbForm">
+          <div>
+            <label for="mbName">Your Name:</label>
+            <input type="text" id="mbName" name="name" required placeholder="Enter your name" spellcheck="false" autocomplete="name">
+          </div>
+          <div>
+            <label for="mbEmail">Your Email:</label>
+            <input type="email" id="mbEmail" name="email" required placeholder="Enter your email" spellcheck="false" autocomplete="email">
+          </div>
+          <div>
+            <label for="mbMessage">Your Message:</label>
+            <textarea id="mbMessage" name="message" required placeholder="Enter your message" spellcheck="false"></textarea>
+          </div>
+          <button type="submit">Send Message</button>
+          <p class="mb-note" id="mbNote" role="status"></p>
+        </form>
       </div>
     </section>
 
@@ -910,11 +904,11 @@
         <p class="mb-popup__sub">Pick the platform you like and send me a message.</p>
       </div>
       <nav class="mb-popup__list" aria-label="Contact platforms">
-<a href="https://www.linkedin.com/in/OsamaElzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>LinkedIn</span><i class="bi bi-linkedin"></i></a>
-<a href="https://x.com/Osama_Elzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>X (twitter)</span><i class="bi bi-twitter"></i></a>
-<a href="https://osama.elzero@gmail.com" class="mb-popup__link"><span>Gmail</span><i class="bi bi-envelope"></i></a>
-<a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>Facebook</span><i class="bi bi-facebook"></i></a>
-<a href="https://www.instagram.com/osama_elzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>Instagram</span><i class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/OsamaElzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>LinkedIn</span><i class="bi bi-linkedin"></i></a>
+        <a href="https://x.com/Osama_Elzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>X (twitter)</span><i class="bi bi-twitter"></i></a>
+        <a href="mailto:osama.elzero@gmail.com" class="mb-popup__link"><span>Gmail</span><i class="bi bi-envelope"></i></a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>Facebook</span><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/osama_elzero" target="_blank" rel="noopener noreferrer" class="mb-popup__link"><span>Instagram</span><i class="bi bi-instagram"></i></a>
       </nav>
     </div>
   `;
@@ -926,7 +920,6 @@
     return window.innerWidth < breakpoint;
   }
 
-  // الطول الحقيقي للشاشة (100vh في الموبايل بيبوظ مع شريط المتصفح)
   function setScreenSize() {
     document.documentElement.style.setProperty("--mb-vh", window.innerHeight + "px");
     lastWidth = window.innerWidth;
@@ -936,7 +929,7 @@
     return Math.min(max, Math.max(min, n));
   }
 
-  // الكلمة الكبيرة بتتلاشى، وبعدها الكلام يظهر بخفة (كله مربوط بمكان القسم وإنت بتسكرول)
+  // الكلمة الكبيرة بتتلاشى، وبعدها الكلام يظهر بخفة
   function updateWords() {
     const vh = window.innerHeight;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -945,16 +938,17 @@
       const body = section.querySelector(".mb-body");
       if (!word || !body) return;
 
-      const scrolled = Math.max(0, -section.getBoundingClientRect().top); // قد إيه نزلنا جوه القسم
-      const out = clamp(scrolled / (vh * 0.35), 0, 1);               // تلاشي الكلمة
-      const inn = clamp((scrolled - vh * 0.15) / (vh * 0.3), 0, 1);  // ظهور الكلام
+      const scrolled = Math.max(0, -section.getBoundingClientRect().top);
+      const out = clamp(scrolled / (vh * 0.35), 0, 1);
+      const inn = clamp((scrolled - vh * 0.15) / (vh * 0.3), 0, 1);
 
       word.style.opacity = calm ? (out < 0.5 ? 1 : 0) : 1 - out;
       word.style.transform = calm ? "none" : "scale(" + (1 + 0.3 * out) + ")";
 
       body.style.opacity = calm ? (inn < 0.5 ? 0 : 1) : inn;
       body.style.transform = calm || inn >= 1 ? "none" : "translateY(" + (1 - inn) * 24 + "px)";
-      body.style.pointerEvents = inn < 0.2 ? "none" : "";
+      // الإصلاح: "auto" بدل "" عشان الفورم والزراير يشتغلوا
+      body.style.pointerEvents = inn < 0.2 ? "none" : "auto";
     });
   }
 
@@ -977,7 +971,7 @@
     const open = typeof force === "boolean" ? force : !popup.classList.contains("is-open");
     popup.classList.toggle("is-open", open);
     popup.setAttribute("aria-hidden", String(!open));
-    document.body.style.overflow = open ? "hidden" : ""; // نقفل سكرول الصفحة وقت فتح النافذة
+    document.body.style.overflow = open ? "hidden" : "";
   }
 
   function onKey(e) {
@@ -1018,7 +1012,7 @@
       })
     );
 
-    // نافذة التواصل (خاصة بالموبايل، مش معتمدة على كود الديسكتوب)
+    // نافذة التواصل (رجّعتها، كانت اتمسحت)
     document.getElementById("mbContactBtn").addEventListener("click", (e) => {
       e.preventDefault();
       togglePopup(true);
@@ -1026,11 +1020,19 @@
     document.getElementById("mbPopupClose").addEventListener("click", () => togglePopup(false));
     document.addEventListener("keydown", onKey);
 
-    // الفورم
+    // الفورم (mailto)
     document.getElementById("mbForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      // TODO: اربط هنا كود الإرسال الحقيقي بتاعك
-      document.getElementById("mbNote").textContent = "Thank you! Your message was sent.";
+      const name = document.getElementById("mbName").value;
+      const email = document.getElementById("mbEmail").value;
+      const message = document.getElementById("mbMessage").value;
+
+      const subject = encodeURIComponent("رسالة من " + name);
+      const body = encodeURIComponent(message + "\n\nالإيميل: " + email);
+
+      window.location.href = "mailto:osama.elzero@gmail.com?subject=" + subject + "&body=" + body;
+
+      document.getElementById("mbNote").textContent = "Opening your email app...";
       e.target.reset();
     });
 
@@ -1054,7 +1056,6 @@
   function check() {
     if (isMobile()) {
       mount();
-      // نحدّث الطول بس لو العرض اتغير (لف الموبايل)، مش مع كل scroll
       if (window.innerWidth !== lastWidth) setScreenSize();
       updateWords();
     } else {
