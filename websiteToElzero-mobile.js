@@ -462,8 +462,10 @@
       }
 
       .mb-quotes {
+
         margin: 0 calc(var(--mb-pad) * -1);
         padding: 0 var(--mb-pad) 6px;
+        scroll-padding-left: 50px;
         display: flex;
         gap: 14px;
         overflow-x: auto;
@@ -477,12 +479,12 @@
 
       .mb-quote {
         flex: 0 0 82%;
-        margin: 0;
+        margin-left: 12px;
         padding: 20px;
         scroll-snap-align: start;
         background: var(--mb-panel);
-        border-left: 3px solid var(--mb-accent);
-        border-radius: 4px 16px 16px 4px;
+        border: 2px solid var(--mb-accent);
+        border-radius: 10px;
       }
 
       .mb-quote p {
@@ -846,9 +848,12 @@
 
         <h3 class="mb-sub">What Students Say</h3>
         <div class="mb-quotes">
-          <blockquote class="mb-quote"><p>“Paste real comment number one here.”</p><cite>Name, where it came from</cite></blockquote>
-          <blockquote class="mb-quote"><p>“Paste real comment number two here.”</p><cite>Name, where it came from</cite></blockquote>
-          <blockquote class="mb-quote"><p>“Paste real comment number three here.”</p><cite>Name, where it came from</cite></blockquote>
+          <blockquote class="mb-quote"><p>“Thanks to God, and then to you, i found a good job and applied for residency in Australia.”</p><cite>Ahmad, From the JavaScript course</cite></blockquote>
+          <blockquote class="mb-quote"><p>“I already have experience in python, yet i still followed the course because it's very useful.”</p><cite>Abdallah, From the Python course</cite></blockquote>
+          <blockquote class="mb-quote"><p>“Thank you so much, May God bless your parents and reward you for this Knowledge.”</p><cite>Mia, From the React.js course</cite></blockquote>
+          <blockquote class="mb-quote"><p>“This is the first course in my life that i truly enjoyed and benefited from. i'm very happy and satisfied with my experience, thanks osama.”</p><cite>Shahd, From the C++ course</cite></blockquote>
+          <blockquote class="mb-quote"><p>“Besides your detailed explanations, the best thing about you is that you have your followers send blessings upon the prophet at the start of the video.”</p><cite>Lithy, From the HTML course</cite></blockquote>
+          <blockquote class="mb-quote"><p>“May God give you strength and reward you with all good. Honestly, you're a legend”</p><cite>Aser, From the CSS course</cite></blockquote>
         </div>
 
         <h3 class="mb-sub">The Community</h3>
